@@ -4,10 +4,9 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HomepageCapabilitiesSection } from "@/components/sections/HomepageCapabilitiesSection";
-import { HomepageCinematicCarousel } from "@/components/sections/HomepageCinematicCarousel";
 import { HomepageEnquirySection } from "@/components/sections/HomepageEnquirySection";
 import { HomepageIndustriesSection } from "@/components/sections/HomepageIndustriesSection";
-import { ProductShowcaseSection } from "@/components/sections/ProductShowcaseSection";
+import { HomepageProductCommandCenter } from "@/components/sections/HomepageProductCommandCenter";
 import { Scroll3DStorySection } from "@/components/sections/Scroll3DStorySection";
 
 export default function HomePage() {
@@ -19,8 +18,7 @@ export default function HomePage() {
         <main id="main-content" className="flex-1">
           <HeroSection />
           <Scroll3DStorySection />
-          <HomepageCinematicCarousel />
-          <ProductShowcaseSection />
+          <HomepageProductCommandCenter />
           <HomepageCapabilitiesSection />
           <HomepageIndustriesSection />
 

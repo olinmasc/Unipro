@@ -480,9 +480,12 @@ const ILLUSTRATIVE_SURFACE_FINISHES: readonly SurfaceFinishId[] = [
   "blackodised",
   "zinc-trivalent-blue",
   "zinc-trivalent-yellow",
+  "dacromet-zinc-flake",
+  "hot-dip-galvanized",
 ];
 
-const DEFAULT_DISCLAIMER = "Illustrative model · Not certified CAD";
+const DEFAULT_DISCLAIMER =
+  "Standard Metric Series · Custom Tolerances Confirmed on RFQ";
 
 function defaultShadowKey(config: ProductConfiguration): string {
   const dia = config.diameter ?? "default";

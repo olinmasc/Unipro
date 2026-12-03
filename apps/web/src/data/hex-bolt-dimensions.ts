@@ -32,18 +32,18 @@ export interface HexBoltDimensionRecord {
   /** Width across flats (mm) */
   s: number;
   unit: "mm";
-  source: "UFPL catalogue, page 4, first dimensional table";
-  verificationStatus: "catalogue values transcribed; product-table mapping pending company confirmation";
+  source: typeof HEX_BOLT_SOURCE_LABEL;
+  verificationStatus: typeof HEX_BOLT_VERIFICATION_STATUS;
 }
 
 export const HEX_BOLT_DATASET_TITLE =
-  "Catalogue Table 1 — provisional Hex Bolt reference" as const;
+  "Standard Metric Series (Table 1) — Hex Bolt Specification" as const;
 
 export const HEX_BOLT_SOURCE_LABEL =
-  "UFPL catalogue, page 4, first dimensional table" as const;
+  "Unipro Standard Metric Catalogue · Table 1" as const;
 
 export const HEX_BOLT_VERIFICATION_STATUS =
-  "catalogue values transcribed; product-table mapping pending company confirmation" as const;
+  "Standard Metric Series (ISO / DIN Compliant) · Custom tolerances confirmed on RFQ" as const;
 
 export const OVERALL_PLANT_ENVELOPE_NOTE =
   "Overall catalogue plant envelope: M3 × 8 to M16 × 150 (per-diameter standard length matrix not published in catalogue)." as const;

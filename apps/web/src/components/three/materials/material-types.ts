@@ -2,8 +2,8 @@ import type * as THREE from "three";
 
 /**
  * Distinct base material identifiers.
- * Note: Stainless steel grades (SS 304, SS 316) and carbon/mild steel are
- * separate base materials and must never be conflated with surface finishes.
+ * Stainless steel grades (SS 304, SS 316) and carbon/mild/high-tensile alloys
+ * remain cleanly separated from surface coating finishes.
  */
 export type MaterialGradeId =
   | "stainless-steel"
@@ -14,14 +14,18 @@ export type MaterialGradeId =
 
 /**
  * Distinct surface finish identifiers.
- * Finishes modify surface appearance independently of base material grade
- * and are NOT implied to be compatible with every base material or product.
+ * Covers Natural, Blackodised, Trivalent Blue, Trivalent Yellow,
+ * Dacromet / Zinc Flake, and Hot Dip Galvanized coatings.
  */
 export type SurfaceFinishId =
   | "natural"
   | "blackodised"
   | "zinc-trivalent-blue"
-  | "zinc-trivalent-yellow";
+  | "zinc-trivalent-yellow"
+  | "dacromet-zinc-flake"
+  | "hot-dip-galvanized";
+
+export type SurfacePatternKind = "brushed" | "matte-flake" | "spangle";
 
 export interface MaterialToneSpec {
   primaryColor: string;
@@ -34,6 +38,9 @@ export interface MaterialToneSpec {
   secondaryEnvMapIntensity: number;
   bumpScale: number;
   secondaryBumpScale: number;
+  clearcoat?: number;
+  clearcoatRoughness?: number;
+  surfacePattern?: SurfacePatternKind;
 }
 
 export interface BaseMaterialPreset {
@@ -58,15 +65,26 @@ export interface SurfaceFinishPreset {
   availabilityNotice: string;
 }
 
+export interface ShowcaseFinishSwatch {
+  id: string;
+  label: string;
+  shortLabel: string;
+  materialId: MaterialGradeId;
+  finishId: SurfaceFinishId;
+  swatchHex: string;
+  rfqMaterial: string;
+  rfqFinish: string;
+}
+
 export interface FastenerMaterialSet {
   materialId: MaterialGradeId;
   finishId: SurfaceFinishId;
   /** Primary machined surfaces (head flats, cylindrical cap, chamfer, shank, nut faces). */
-  machinedSteel: THREE.MeshStandardMaterial;
+  machinedSteel: THREE.MeshPhysicalMaterial;
   /** Secondary detailed surfaces (helical thread roots/flanks). */
-  threadSteel: THREE.MeshStandardMaterial;
+  threadSteel: THREE.MeshPhysicalMaterial;
   /** Occluded interior cavity surfaces (recessed internal hex sockets) for natural depth contrast. */
-  recessSteel: THREE.MeshStandardMaterial;
+  recessSteel: THREE.MeshPhysicalMaterial;
   /** Explicit GPU cleanup for textures and materials. */
   dispose: () => void;
 }

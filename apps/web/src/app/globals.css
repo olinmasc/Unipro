@@ -628,3 +628,75 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Phase 4: Animated SVG Blueprint Draw-In & Dual-Row Velocity Marquee
+   ========================================================================== */
+
+@keyframes unipro-blueprint-draw {
+  from {
+    stroke-dashoffset: 680;
+    opacity: 0.35;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.unipro-blueprint-stroke {
+  stroke-dasharray: 680;
+  stroke-dashoffset: 0;
+  animation: unipro-blueprint-draw 900ms var(--ease-out) both;
+}
+
+@keyframes unipro-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes unipro-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.unipro-marquee-track-left {
+  animation: unipro-marquee-left 42s linear infinite;
+  will-change: transform;
+}
+
+.unipro-marquee-track-right {
+  animation: unipro-marquee-right 46s linear infinite;
+  will-change: transform;
+}
+
+.unipro-marquee-row:hover .unipro-marquee-track-left,
+.unipro-marquee-row:hover .unipro-marquee-track-right,
+.unipro-marquee-row:focus-within .unipro-marquee-track-left,
+.unipro-marquee-row:focus-within .unipro-marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unipro-blueprint-stroke {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .unipro-marquee-track-left,
+  .unipro-marquee-track-right {
+    animation: none !important;
+    transform: none !important;
+    flex-wrap: wrap;
+    width: 100% !important;
+  }
+}

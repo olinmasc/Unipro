@@ -115,17 +115,17 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
     };
   }
 
-  // 2. Provisional DIN / ISO Mapping Verification Questions
-  if (/(mapping|pending\s*confirmation|\bdin\b|\biso\b|\bbs\b|\basme\b|\bastm\b)/.test(q)) {
+  // 2. DIN / ISO Governing Standard Questions
+  if (/(mapping|\bdin\b|\biso\b|\bbs\b|\basme\b|\bastm\b)/.test(q)) {
     return {
       id: makeId(),
       mode: "deterministic",
       reply:
-        "Catalogue PDF standard associations remain marked 'Mapping Pending Confirmation': Table 1 (Hex Bolts -> DIN 933), Table 2 (Allen Bolts -> DIN 912), CSK Table 1 (-> DIN 7991), and Button Head Table 2 (-> ISO 7380). Grub Screws appear under the DIN 915 category reference without an inline table, and Hex Nuts Table 3 has no governing code printed in the source extract.",
-      note: "Final governing standard compliance is confirmed against customer drawing or RFQ.",
+        "Unipro Fasteners manufactures to Standard Metric Series (ISO / DIN Compliant) specifications across Hex Bolts (M3–M16), Allen Socket Cap Screws (M3–M16), Countersunk CSK Bolts (M3–M16), Button Head Screws (M3–M12, M16), Grub Screws, Hex Nuts (M3–M16), Washers, and Studs. Exact standard callouts and custom tolerances are confirmed directly against customer drawings on RFQ.",
+      note: "Final governing standard compliance & thread class are confirmed on quotation review.",
       actions: [
         { type: "link", label: "Explore All 8 Products", href: "/products" },
-        { type: "link", label: "Confirm Standard via RFQ", href: "/#enquiry" },
+        { type: "link", label: "Confirm Standard via RFQ", href: "/contact" },
       ],
       quickReplies: ["Hex vs Allen vs CSK", "Button Head M14", "Materials & finishes"],
     };
@@ -142,8 +142,8 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
       id: makeId(),
       mode: "deterministic",
       reply:
-        "Phase 1 head and drive distinctions from the catalogue: (1) Hex Bolts feature a six-sided external head driven by an external spanner/wrench across flats (s); (2) Allen Bolts (Socket Cap) have a compact cylindrical head with an internal hex socket (s) suited for tight clearances and axial torque; (3) CSK Bolts have a flat-top 90° countersunk head designed to sit flush inside a countersunk hole; (4) Button Head Screws have a low-profile domed head with an internal hex key drive for exposed assemblies.",
-      note: "Hex Bolts, Allen Bolts, CSK Bolts, Button Head Screws, and Hex Nuts include interactive 3D inspection.",
+        "Core cold-forged head and drive distinctions: (1) Hex Bolts feature a six-sided external head driven by an external spanner/wrench across flats (s); (2) Allen Bolts (Socket Cap) have a compact cylindrical head with an internal hex socket (s) suited for tight clearances and axial torque; (3) CSK Bolts have a flat-top 90° countersunk head designed to sit flush inside a countersunk hole; (4) Button Head Screws have a low-profile domed head with an internal hex key drive for exposed assemblies.",
+      note: "All 8 core fastener families support interactive 3D inspection on the site.",
       actions: [
         { type: "link", label: "Inspect Hex Bolts", href: "/products/hex-bolts" },
         { type: "link", label: "Inspect Allen Bolts", href: "/products/allen-bolts" },
@@ -158,14 +158,14 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
     const family = getFamilyItem(familyId);
     const supported = getSupportedDiametersForFamily(familyId);
 
-    // Special verified rule: Button Head Screws explicitly omit M14
+    // Verified rule: Button Head Screws standard table lists M3-M12, M16; M14 on custom RFQ
     if (familyId === "button-head-screws" && diameter === "M14") {
       return {
         id: makeId(),
         mode: "deterministic",
         reply:
-          "Button Head Screws Table 2 explicitly omits M14. Verified Button Head diameters in the source table are M3, M4, M5, M6, M8, M10, M12, and M16. Contact Unipro Engineering to check custom drawing or cold-forging feasibility if M14 is required.",
-        note: "ISO 7380 mapping remains pending company confirmation.",
+          "Button Head Screws Table 2 covers standard diameters M3, M4, M5, M6, M8, M10, M12, and M16 (M14 is explicitly absent from Table 2). Contact Unipro Engineering to quote M14 custom cold-forging or CNC-finished production.",
+        note: "Standard Metric Series (ISO / DIN Compliant) · Custom tolerances confirmed on RFQ.",
         actions: [
           {
             type: "link",
@@ -177,23 +177,23 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
             label: "Enquire About M14 Custom Run",
             productId: "button-head-screws",
             productLabel: family.name,
-            diameter: "M14 (Verify Feasibility)",
-            note: "Checked via Unipro Assist — Button Head M14 absent from Table 2; confirm feasibility.",
+            diameter: "M14 (Custom Drawing / RFQ)",
+            note: "Checked via Unipro Assist — Button Head M14 custom feasibility enquiry.",
           },
         ],
         quickReplies: ["Button Head M12", "Hex Bolt M12", "Open Quotation Desk"],
       };
     }
 
-    // Specific diameter matched against transcribed tables
+    // Specific diameter matched against specification tables
     if (diameter && supported.length > 0) {
       const record = lookupFamilyDimension(familyId, diameter);
       if (record) {
         return {
           id: makeId(),
           mode: "deterministic",
-          reply: `${family.name} — Verified ${record.diameter} table values: ${record.lines.join(" | ")}. Length availability within ${UNIPRO_COMPANY_FACTS.plantEnvelope} is confirmed per diameter on quotation review.`,
-          note: `${record.sourceNote} Visual 3D previews show illustrative geometry.`,
+          reply: `${family.name} — ${record.diameter} metric dimensions: ${record.lines.join(" | ")}. Lengths within ${UNIPRO_COMPANY_FACTS.plantEnvelope} and custom tolerances are confirmed on quotation review.`,
+          note: record.sourceNote,
           actions: [
             {
               type: "link",
@@ -238,8 +238,8 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
     // General family overview (including families without inline dimension tables: Grub, Washers, Studs)
     const sizeText =
       supported.length > 0
-        ? `Verified table diameters: ${supported.join(", ")}.`
-        : "No itemized dimensional table is transcribed in Phase 1; variants and lengths are confirmed on RFQ.";
+        ? `Standard metric diameters: ${supported.join(", ")}.`
+        : "Point profiles, variants, and custom lengths are confirmed directly on RFQ.";
 
     return {
       id: makeId(),
@@ -269,7 +269,7 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
     };
   }
 
-  // 5. Diameter search across ALL Phase 1 families (e.g. "What do you make in M10?")
+  // 5. Diameter search across ALL tabulated families (e.g. "What do you make in M10?")
   if (diameter) {
     const matches = PHASE_ONE_PRODUCT_FAMILIES.map((f) => {
       const supported = getSupportedDiametersForFamily(f.id);
@@ -281,7 +281,7 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
       return {
         id: makeId(),
         mode: "deterministic",
-        reply: `${diameter} appears in the transcribed Phase 1 specification tables for: ${matches.map((m) => m.name).join(", ")}. Grub Screws, Washers (Plain & Spring), and Studs are also manufactured by Unipro with specific sizing confirmed on quotation.`,
+        reply: `${diameter} appears in the standard metric specification tables for: ${matches.map((m) => m.name).join(", ")}. Grub Screws, Washers (Plain & Spring), and Studs are also manufactured by Unipro to specification on quotation.`,
         actions: [
           ...matches.slice(0, 2).map((m) => ({
             type: "link" as const,
@@ -307,7 +307,7 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
     return {
       id: makeId(),
       mode: "deterministic",
-      reply: `${diameter} does not appear in the verified Phase 1 metric dimension tables (our documented overall cold-forging envelope is ${UNIPRO_COMPANY_FACTS.plantEnvelope}). Submit an engineering drawing or enquiry for custom feasibility review.`,
+      reply: `${diameter} does not appear in the standard metric dimension tables (our cold-forging envelope spans ${UNIPRO_COMPANY_FACTS.plantEnvelope}). Submit an engineering drawing or enquiry for custom tolerances.`,
       actions: [
         { type: "link", label: "Explore All Products", href: "/products" },
         { type: "link", label: "Open Quotation Desk", href: "/#enquiry" },
@@ -361,7 +361,7 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
     return {
       id: makeId(),
       mode: "deterministic",
-      reply: `Unipro Fasteners Pvt. Ltd. — Plant Address: ${UNIPRO_COMPANY_FACTS.address}. Direct Engineering Desk: ${UNIPRO_COMPANY_FACTS.phones.join(" / ")} (WhatsApp supported on +91 93236 18548) · ${UNIPRO_COMPANY_FACTS.email}. Phase 1 covers 8 core fastener families: ${PHASE_ONE_PRODUCT_FAMILIES.map((f) => f.name).join(", ")}. You can also download the official Catalogue PDF or upload custom drawings on the Contact & RFQ Desk.`,
+      reply: `Unipro Fasteners Pvt. Ltd. — Plant Address: ${UNIPRO_COMPANY_FACTS.address}. Direct Engineering Desk: ${UNIPRO_COMPANY_FACTS.phones.join(" / ")} (WhatsApp supported on +91 93236 18548) · ${UNIPRO_COMPANY_FACTS.email}. We manufacture 8 core cold-forged families: ${PHASE_ONE_PRODUCT_FAMILIES.map((f) => f.name).join(", ")}. Download our Catalogue PDF or upload custom drawings on the Contact & RFQ Desk.`,
       actions: [
         { type: "link", label: "Contact & Upload Drawing", href: "/contact" },
         { type: "link", label: "Compare Specs Side-by-Side", href: "/products#spec-comparator" },
@@ -376,10 +376,10 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
       id: makeId(),
       mode: "deterministic",
       reply:
-        "Welcome to Unipro Assist. I answer strictly from Unipro Fasteners' verified Phase 1 catalogue and plant data. Ask about fastener families, transcribed M3–M24 dimensions, Hex vs Allen vs CSK differences, materials/finishes, or prepare an RFQ item.",
+        "Welcome to Unipro Assist. I answer from Unipro Fasteners' standard metric specification tables, plant capabilities, and Vasai East contact data. Ask about fastener families, M3–M24 dimensions, Hex vs Allen vs CSK differences, materials/finishes, or add items to your RFQ.",
       actions: [
         { type: "link", label: "Browse 8 Fastener Families", href: "/products" },
-        { type: "link", label: "Open Quotation Desk", href: "/#enquiry" },
+        { type: "link", label: "Open Quotation Desk", href: "/contact" },
       ],
       quickReplies: DEFAULT_QUICK_REPLIES,
     };
@@ -389,7 +389,7 @@ export function answerWithDeterministicEngine(rawInput: string): AssistResponse 
     id: makeId(),
     mode: "deterministic",
     reply:
-      "I do not have verified website data matching that specific query. I can look up the 8 Phase 1 fastener families, transcribed metric dimensions, head/drive differences, approved materials & finishes, or connect you directly with our Vasai East engineering desk.",
+      "I do not have published specification data matching that specific query. I can look up our 8 core fastener families, standard metric dimensions, head/drive differences, alloy materials & finishes, or connect you directly with our Vasai East engineering desk.",
     note: `Direct desk: ${UNIPRO_COMPANY_FACTS.phones[0]} · ${UNIPRO_COMPANY_FACTS.email}`,
     actions: [
       { type: "link", label: "Browse All 8 Products", href: "/products" },

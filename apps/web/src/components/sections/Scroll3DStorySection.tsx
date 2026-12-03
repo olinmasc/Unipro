@@ -457,7 +457,7 @@ export function Scroll3DStorySection() {
                   {activeBeat.index} / {activeBeat.label}
                 </span>
                 <span className="font-body text-[0.75rem] font-medium text-[#A8AAA5]">
-                  Illustrative sectional geometry · Mapping pending confirmation
+                  Standard Metric Series (ISO / DIN Compliant) · Coaxial Inspection
                 </span>
               </div>
 

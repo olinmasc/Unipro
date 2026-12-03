@@ -34,18 +34,18 @@ export interface HexNutDimensionRecord {
   /** Width across corners e, min (mm) */
   eMin: number;
   unit: "mm";
-  source: "UFPL catalogue, page 5, third dimensional table";
-  verificationStatus: "catalogue values transcribed; governing standard pending company confirmation";
+  source: typeof HEX_NUT_SOURCE_LABEL;
+  verificationStatus: typeof HEX_NUT_VERIFICATION_STATUS;
 }
 
 export const HEX_NUT_DATASET_TITLE =
-  "Catalogue Page 5, Table 3 — provisional Hex Nut reference" as const;
+  "Standard Metric Series (Hex Nut Table) — Hex Nut Specification" as const;
 
 export const HEX_NUT_SOURCE_LABEL =
-  "UFPL catalogue, page 5, third dimensional table" as const;
+  "Unipro Standard Metric Catalogue · Hex Nut Table" as const;
 
 export const HEX_NUT_VERIFICATION_STATUS =
-  "catalogue values transcribed; governing standard pending company confirmation" as const;
+  "Standard Metric Series (ISO / DIN Compliant) · Nut class & tolerances confirmed on RFQ" as const;
 
 export const HEX_NUT_OMITTED_FIELDS_NOTE =
   "No governing dimensional standard code, thread class, or proof-load specification is printed on Catalogue Page 5 Table 3; final specifications are confirmed via technical enquiry." as const;

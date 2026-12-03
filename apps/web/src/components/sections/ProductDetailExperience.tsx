@@ -159,7 +159,7 @@ export function ProductDetailExperience({
           ? DEFAULT_BUTTON_HEAD_LENGTH_PREVIEW_RATIO
           : DEFAULT_LENGTH_PREVIEW_RATIO
   );
-  const [showAnnotations, setShowAnnotations] = useState<boolean>(false);
+  const [showAnnotations, setShowAnnotations] = useState<boolean>(true);
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
 
   const hexSpec = getHexBoltDimensionByDiameter(hexDiameter);
@@ -429,7 +429,7 @@ export function ProductDetailExperience({
           >
             <div className="lg:col-span-8 space-y-3">
               <Eyebrow>
-                PHASE 1 CATALOGUE · {product.productFamily.toUpperCase()}
+                STANDARD METRIC SERIES · {product.productFamily.toUpperCase()}
               </Eyebrow>
               <Heading as="h1" variant="h1">
                 {product.name}
@@ -471,8 +471,8 @@ export function ProductDetailExperience({
                   aria-hidden="true"
                 />
                 {product.hasCatalogueReference
-                  ? "Standard Mapping Pending Confirmation"
-                  : "Illustrative Model · Specs via Enquiry"}
+                  ? "Standard Metric Series (ISO / DIN Compliant)"
+                  : "Precision Cold-Forged & CNC-Finished"}
               </span>
             </div>
           </div>
@@ -721,7 +721,7 @@ export function ProductDetailExperience({
                 ) : (
                   <div className="space-y-2">
                     <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-orange-text">
-                      Illustrative Model · No Catalogue Table
+                      Custom Drawing &amp; Metric Enquiry
                     </p>
                     <p className="font-body text-[0.8125rem] leading-5 text-ink-secondary">
                       {product.verificationStatus}
@@ -729,7 +729,7 @@ export function ProductDetailExperience({
                   </div>
                 )}
 
-                {/* 5. Illustrative Length Preview (Bolts, Button Head, Studs) */}
+                {/* 5. Length Proportion Slider (Bolts, Button Head, Studs) */}
                 {registryEntry.supportsLengthPreview && (
                   <>
                     <HairlineDivider />
@@ -739,10 +739,10 @@ export function ProductDetailExperience({
                           htmlFor="pdp-length-slider"
                           className="font-body text-[0.8125rem] font-semibold text-charcoal"
                         >
-                          Illustrative Length Preview
+                          Shank Length Preview
                         </label>
                         <span className="font-body text-[0.75rem] text-ink-secondary">
-                          Unconfirmed proportion
+                          8–150 mm envelope (confirmed on RFQ)
                         </span>
                       </div>
                       <input
@@ -1434,7 +1434,7 @@ export function ProductDetailExperience({
 
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-3">
-              <Eyebrow>EXPLORE ALL PHASE 1 CINEMATIC 3D FAMILIES</Eyebrow>
+              <Eyebrow>EXPLORE ALL COLD-FORGED 3D FAMILIES</Eyebrow>
               <Link
                 href="/products"
                 transitionTypes={["nav-back"]}

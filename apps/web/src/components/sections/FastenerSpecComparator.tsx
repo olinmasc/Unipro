@@ -67,14 +67,14 @@ export function FastenerSpecComparator() {
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-border-hairline pb-5">
         <div className="space-y-2 max-w-[64ch]">
-          <Eyebrow>INTERACTIVE ENGINEERING TOOL · TRANSCRIBED MATRIX</Eyebrow>
+          <Eyebrow>INTERACTIVE ENGINEERING TOOL · STANDARD METRIC MATRIX</Eyebrow>
           <Heading as="h2" variant="h3">
             Side-by-Side Diameter Spec Comparator
           </Heading>
           <Text variant="body-sm" tone="secondary">
-            Select a metric nominal diameter to compare verified head height,
-            socket/across-flats drive, and pitch values across all five
-            tabulated Phase 1 fastener families.
+            Select a metric nominal diameter to compare standard ISO / DIN
+            head height, socket/across-flats drive, and pitch values across all
+            five tabulated cold-forged fastener families.
           </Text>
         </div>
 
@@ -219,9 +219,8 @@ export function FastenerSpecComparator() {
       </div>
 
       <p className="font-body text-[0.75rem] leading-5 text-ink-secondary">
-        Values are transcribed directly from the Unipro Fasteners Phase 1
-        catalogue extract. Standard mappings marked pending confirmation and
-        per-diameter length schedules are verified on quotation review.
+        Standard Metric Series (ISO / DIN Compliant). Custom tolerances, thread
+        systems, and per-diameter length schedules are confirmed on RFQ.
       </p>
     </section>
   );

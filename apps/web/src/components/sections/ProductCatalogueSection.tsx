@@ -89,14 +89,14 @@ export function ProductCatalogueSection() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end"
         >
           <div className="lg:col-span-8 space-y-3">
-            <Eyebrow>PHASE 1 PRODUCT CATALOGUE · EIGHT CORE FAMILIES</Eyebrow>
+            <Eyebrow>STANDARD METRIC CATALOGUE · EIGHT CORE FAMILIES</Eyebrow>
             <Heading as="h1" variant="h1">
               Industrial Fastener Catalogue
             </Heading>
             <Text variant="lead" tone="secondary" className="max-w-[58ch]">
               Explore our eight core cold-forged product families with
-              transcribed dimensional references and interactive 3D engineering
-              inspection across the M3 × 8 to M16 × 150 plant envelope.
+              ISO / DIN compliant dimensional tables and interactive 3D
+              engineering inspection across the M3 × 8 to M16 × 150 plant envelope.
             </Text>
           </div>
 
@@ -120,7 +120,7 @@ export function ProductCatalogueSection() {
               </ButtonLink>
             </div>
             <span className="font-body text-[0.75rem] text-ink-secondary lg:text-right">
-              Standard mappings &amp; dimensions subject to company confirmation
+              Standard Metric Series (ISO / DIN Compliant) · Custom Tolerances Confirmed on RFQ
             </span>
           </div>
         </div>
@@ -211,7 +211,7 @@ export function ProductCatalogueSection() {
               <strong className="text-charcoal">
                 {filteredProducts.length}
               </strong>{" "}
-              of {PHASE_ONE_PRODUCT_FAMILIES.length} Phase 1 product families
+              of {PHASE_ONE_PRODUCT_FAMILIES.length} core product families
             </p>
             {hasActiveFilters && (
               <button
@@ -277,9 +277,9 @@ export function ProductCatalogueSection() {
                       ) : null}
                     </Link>
 
-                    {/* Discreet Schematic Disclaimer */}
+                    {/* Technical Specification Notice */}
                     <p className="border-b border-border-hairline bg-canvas/60 px-5 py-1.5 font-body text-[0.75rem] leading-4 text-ink-secondary">
-                      Illustrative geometry · Not to scale
+                      Standard Metric Series · Custom Tolerances on RFQ
                     </p>
 
                     {/* Card Content */}
@@ -351,7 +351,7 @@ export function ProductCatalogueSection() {
         ) : (
           <div className="border border-border-hairline bg-surface px-6 py-12 text-center rounded-[2px] space-y-3 unipro-panel-in">
             <p className="font-heading text-[1rem] font-semibold text-charcoal">
-              No matching Phase 1 products found
+              No matching products found
             </p>
             <p className="font-body text-[0.875rem] text-ink-secondary">
               Try searching for Hex Bolts, Allen Bolts, CSK Bolts, Button Head

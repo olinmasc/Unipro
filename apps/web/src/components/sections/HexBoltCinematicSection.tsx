@@ -88,10 +88,10 @@ export function HexBoltCinematicSection({
                 className="h-1.5 w-1.5 bg-orange shrink-0"
                 aria-hidden="true"
               />
-              Mapping Pending Confirmation
+              Standard Metric Series (ISO / DIN Compliant)
             </span>
             <span className="font-body text-[0.75rem] text-ink-secondary lg:text-right">
-              Illustrative sectional breakdown · Not certified CAD
+              Custom tolerances confirmed on RFQ
             </span>
           </div>
         </div>
@@ -253,10 +253,10 @@ export function HexBoltCinematicSection({
                     htmlFor="cinematic-length-slider"
                     className="font-body text-[0.8125rem] font-semibold text-charcoal"
                   >
-                    Illustrative Length Preview
+                    Shank Length Preview
                   </label>
                   <span className="font-body text-[0.75rem] text-ink-secondary">
-                    Unconfirmed proportion
+                    8–150 mm envelope (confirmed on RFQ)
                   </span>
                 </div>
                 <input

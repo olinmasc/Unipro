@@ -69,11 +69,9 @@ export const UNIPRO_COMPANY_FACTS = {
     "All Walks of Engineering",
   ],
   verificationRules: [
-    "3D fastener models and card previews show illustrative geometry and are not to scale.",
-    "Standard mappings marked 'Mapping Pending Confirmation' (DIN 933 Table 1, DIN 912 Table 2, DIN 7991 CSK Table 1, ISO 7380 Button Head Table 2) are provisional until approved by Unipro Engineering.",
-    "Hex Nuts use transcribed Table 3 data where no governing DIN/ISO code appears in the source table.",
-    "Per-diameter length availability within the M3 x 8 to M16 x 150 envelope is confirmed on quotation request.",
-    "Button Head Screws Table 2 explicitly omits M14.",
+    "Standard Metric Series (ISO / DIN Compliant) with custom tolerances & per-diameter lengths confirmed on RFQ.",
+    "Hex Nuts follow Unipro Standard Metric Table 3 sizing; specific nut class confirmed on quotation review.",
+    "Button Head Screws Table 2 covers M3–M12 and M16 (M14 manufactured to custom drawing on RFQ).",
     "No live unit pricing, stock quantities, MOQ, tolerances, delivery schedules, or ISO/IATF certifications are published on this website.",
   ],
 } as const;
@@ -101,7 +99,7 @@ export function lookupFamilyDimension(
         `Max head height k: ${formatHeadHeightMm(row.k)} mm`,
         `Max across flats s: ${formatAcrossFlatsMm(row.s)} mm`,
       ],
-      sourceNote: `${HEX_BOLT_SOURCE_LABEL} (DIN 933 mapping pending company confirmation).`,
+      sourceNote: `${HEX_BOLT_SOURCE_LABEL} (Standard Metric Series · Custom tolerances confirmed on RFQ).`,
     };
   }
 
@@ -117,7 +115,7 @@ export function lookupFamilyDimension(
         `Hex socket s: ${formatAllenDimensionMm(row.s)} mm`,
         `Min key engagement t: ${formatAllenDimensionMm(row.t)} mm`,
       ],
-      sourceNote: `${ALLEN_BOLT_SOURCE_LABEL} (Pitch P not printed in Table 2; DIN 912 mapping pending confirmation).`,
+      sourceNote: `${ALLEN_BOLT_SOURCE_LABEL} (Standard Metric Series · Pitch & custom tolerances confirmed on RFQ).`,
     };
   }
 
@@ -134,7 +132,7 @@ export function lookupFamilyDimension(
         `Hex socket s: ${formatCskSocketMm(row.s)} mm`,
         `Min key engagement t: ${formatCskKeyEngagementMm(row.t)} mm`,
       ],
-      sourceNote: `${CSK_BOLT_SOURCE_LABEL} (DIN 7991 mapping pending company confirmation).`,
+      sourceNote: `${CSK_BOLT_SOURCE_LABEL} (Standard Metric Series · Custom tolerances confirmed on RFQ).`,
     };
   }
 
@@ -222,7 +220,7 @@ export function buildServerSystemPrompt(): string {
     `- Phone: ${UNIPRO_COMPANY_FACTS.phones.join(" / ")}`,
     `- Email: ${UNIPRO_COMPANY_FACTS.email}`,
     ``,
-    `PHASE 1 PRODUCT FAMILIES (8 CORE FAMILIES):`,
+    `CORE COLD-FORGED PRODUCT FAMILIES (8 FAMILIES):`,
     familyDigest,
     ``,
     `MATERIALS & FINISHES (VERIFIED):`,

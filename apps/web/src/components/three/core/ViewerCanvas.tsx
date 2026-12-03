@@ -121,6 +121,7 @@ export function ViewerCanvas({
   const [hasEnteredViewport, setHasEnteredViewport] = useState(!lazyMount);
   const [webglAvailable] = useState<boolean>(() => detectWebGLSupport());
   const [webglLost, setWebglLost] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
   const [isMobilePointer] = useState<boolean>(() => detectCoarsePointer());
 
   useEffect(() => () => setAmbientHum(false), []);
@@ -180,6 +181,69 @@ export function ViewerCanvas({
     </div>
   );
 
+  const blueprintPreviewOverlay = (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-300 ease-[var(--ease-out)]",
+        isDark ? "bg-[#0E0F10]" : "bg-[#F7F6F2]",
+        canvasReady && shouldRenderCanvas ? "opacity-0" : "opacity-100"
+      )}
+    >
+      <svg
+        viewBox="0 0 520 260"
+        className="h-full max-h-[240px] w-[82%] max-w-[460px] opacity-85"
+      >
+        <defs>
+          <pattern
+            id="stage-preview-grid"
+            width="24"
+            height="24"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M 24 0 L 0 0 0 24"
+              fill="none"
+              stroke={isDark ? "#1C1E1F" : "#E8E5DC"}
+              strokeWidth="1"
+            />
+          </pattern>
+        </defs>
+        <rect
+          x="10"
+          y="10"
+          width="500"
+          height="240"
+          fill="url(#stage-preview-grid)"
+          stroke={isDark ? "#2D2F2B" : "#D8D5CD"}
+          strokeWidth="1"
+        />
+        <line
+          x1="34"
+          y1="130"
+          x2="486"
+          y2="130"
+          stroke="#E87532"
+          strokeOpacity="0.6"
+          strokeWidth="1"
+          strokeDasharray="10 4 2 4"
+        />
+        {/* Isometric-style orthographic hex wireframe preview */}
+        <g stroke={isDark ? "#A8AAA5" : "#242522"} fill="none" strokeWidth="1.4">
+          <polygon points="108,82 146,82 162,130 146,178 108,178 92,130" />
+          <line x1="146" y1="82" x2="178" y2="88" strokeOpacity="0.7" />
+          <line x1="146" y1="178" x2="178" y2="172" strokeOpacity="0.7" />
+          <rect x="178" y="88" width="22" height="84" />
+          <rect x="200" y="108" width="96" height="44" />
+          <rect x="296" y="108" width="124" height="44" />
+          <path d="M 306 108 L 314 152 M 322 108 L 330 152 M 338 108 L 346 152 M 354 108 L 362 152 M 370 108 L 378 152 M 386 108 L 394 152 M 402 108 L 410 152" strokeOpacity="0.65" />
+          <polygon points="420,108 434,116 434,144 420,152" />
+        </g>
+        <circle cx="127" cy="130" r="3" fill="#E87532" />
+      </svg>
+    </div>
+  );
+
   return (
     <div
       ref={containerRef}
@@ -195,67 +259,41 @@ export function ViewerCanvas({
         className
       )}
     >
-      {!isHydrated ? (
-        <div
-          className={cn(
-            "flex h-full w-full items-center justify-center",
-            isDark ? "bg-[#0E0F10]" : "bg-canvas/50"
-          )}
-        >
-          <span
-            className={cn(
-              "font-body text-[0.8125rem] font-medium",
-              isDark ? "text-[#A8AAA5]" : "text-ink-secondary"
-            )}
-          >
-            Initialising 3D inspection stage…
-          </span>
-        </div>
-      ) : !webglAvailable || webglLost ? (
+      {!webglAvailable || webglLost ? (
         webglFallback
-      ) : shouldRenderCanvas ? (
-        <WebGLErrorBoundary fallback={webglFallback}>
-          <Canvas
-            frameloop={frameloop}
-            dpr={isMobilePointer ? [1, 1.5] : [1, 2]}
-            onCreated={({ gl }) => {
-              gl.domElement.addEventListener("webglcontextlost", (event) => {
-                event.preventDefault();
-                setWebglLost(true);
-              });
-            }}
-            camera={{
-              fov: cameraConfig.fov,
-              near: 0.1,
-              far: 100,
-              position: cameraConfig.initialPosition,
-            }}
-            gl={{
-              antialias: !isMobilePointer,
-              powerPreference: "high-performance",
-              toneMapping: THREE.ACESFilmicToneMapping,
-              toneMappingExposure: isDark ? 1.08 : 1.0,
-            }}
-          >
-            {children}
-          </Canvas>
-        </WebGLErrorBoundary>
       ) : (
-        <div
-          className={cn(
-            "flex h-full w-full items-center justify-center",
-            isDark ? "bg-[#0E0F10]" : "bg-canvas/50"
+        <>
+          {blueprintPreviewOverlay}
+          {shouldRenderCanvas && (
+            <WebGLErrorBoundary fallback={webglFallback}>
+              <Canvas
+                frameloop={frameloop}
+                dpr={isMobilePointer ? [1, 1.5] : [1, 2]}
+                onCreated={({ gl }) => {
+                  setCanvasReady(true);
+                  gl.domElement.addEventListener("webglcontextlost", (event) => {
+                    event.preventDefault();
+                    setWebglLost(true);
+                  });
+                }}
+                camera={{
+                  fov: cameraConfig.fov,
+                  near: 0.1,
+                  far: 100,
+                  position: cameraConfig.initialPosition,
+                }}
+                gl={{
+                  antialias: !isMobilePointer,
+                  powerPreference: "high-performance",
+                  toneMapping: THREE.ACESFilmicToneMapping,
+                  toneMappingExposure: isDark ? 1.08 : 1.0,
+                }}
+              >
+                {children}
+              </Canvas>
+            </WebGLErrorBoundary>
           )}
-        >
-          <span
-            className={cn(
-              "font-body text-[0.8125rem] font-medium",
-              isDark ? "text-[#A8AAA5]" : "text-ink-secondary"
-            )}
-          >
-            Preparing 3D inspection stage…
-          </span>
-        </div>
+        </>
       )}
 
       {overlay}

@@ -2,33 +2,37 @@ import {
   ButtonLink,
   Container,
   Eyebrow,
-  Heading,
   Section,
   Text,
 } from "@/components/ui";
 import { IndustrialFluidField } from "@/components/three";
 import { HeroBlueprintVisual } from "./HeroBlueprintVisual";
 
-const HERO_SPEC_CELLS = [
+const HERO_TRUST_CELLS = [
   {
-    label: "Overall product range",
-    value: "M3 × 8 to M16 × 150",
-    note: "Overall manufacturing envelope; per-diameter lengths confirmed on enquiry.",
+    label: "Heritage & Plant",
+    value: "Est. 2000 · Vasai East Plant",
+    note: "Formerly AVS Fasteners · Dedicated Carbide Die Room",
   },
   {
-    label: "Core technology",
-    value: "Multi-stage cold forging",
-    note: "High-speed cold forging and thread rolling operations.",
+    label: "Forging Envelope",
+    value: "M3 × 8 to M16 × 150 Forging Envelope",
+    note: "High-speed multi-stage cold forging & thread rolling",
   },
   {
-    label: "Core focus",
-    value: "Stainless steel and high tensile fasteners",
-    note: "SS 304, SS 316 and high tensile grades 8.8, 10.9, 12.9.",
+    label: "Thread Capabilities",
+    value: "12 Thread Systems",
+    note: "Metric Std/Fine, BSW/BSF/BSP, UNC/UNF/NPT, BA & Double Start",
   },
   {
-    label: "Custom work",
-    value: "Engineered fastener solutions",
-    note: "Manufactured to customer engineering drawings.",
+    label: "Alloy Grades",
+    value: "SS 304/316 & High Tensile 8.8–12.9",
+    note: "Plus SS 302 CHQ, SS 409/410, Mild Steel & Specialty Alloys",
+  },
+  {
+    label: "Engineering Runs",
+    value: "Custom CAD-to-Component Manufacturing",
+    note: "Partial forged – CNC finished builds to customer drawings",
   },
 ] as const;
 
@@ -45,42 +49,37 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-12 lg:pb-16">
           <div className="lg:col-span-7 space-y-6">
             <div data-enter style={{ animationDelay: "15ms" }}>
-              <Eyebrow>INDUSTRIAL FASTENERS MANUFACTURING · EST. 2000</Eyebrow>
+              <Eyebrow>INDUSTRIAL FASTENERS MANUFACTURING · EST. 2000 · VASAI EAST</Eyebrow>
             </div>
 
-            <Heading as="h1" variant="display-xl" className="max-w-[14ch]">
-              <span className="inline-block overflow-hidden align-bottom pb-1">
+            <h1 className="max-w-[20ch] font-heading text-[2.05rem] sm:text-[2.65rem] lg:text-[3.1rem] xl:text-[3.35rem] leading-[1.08] tracking-[-0.025em] font-bold text-charcoal">
+              <span className="inline-block overflow-hidden align-bottom pb-0.5">
                 <span data-headline-enter className="inline-block" style={{ animationDelay: "40ms" }}>
-                  Precision.
+                  High-Speed Cold-Forged Stainless &amp; High-Tensile Fasteners
                 </span>
               </span>{" "}
-              <span className="inline-block overflow-hidden align-bottom pb-1">
-                <span data-headline-enter className="inline-block" style={{ animationDelay: "95ms" }}>
-                  Reliability.
-                </span>
-              </span>{" "}
-              <span className="inline-block overflow-hidden align-bottom pb-1">
+              <span className="inline-block overflow-hidden align-bottom pb-0.5">
                 <span
                   data-headline-enter
                   className="inline-block text-orange-text"
-                  style={{ animationDelay: "150ms" }}
+                  style={{ animationDelay: "120ms" }}
                 >
-                  Engineering.
+                  — Engineered to Tolerance Since 2000.
                 </span>
               </span>
-            </Heading>
+            </h1>
 
-            <div data-enter style={{ animationDelay: "200ms" }}>
-              <Text variant="lead" tone="secondary" className="max-w-[54ch]">
-                Manufacturers of stainless steel and high tensile fasteners,
-                combining multi-stage cold forging with custom engineering
-                specifications.
+            <div data-enter style={{ animationDelay: "190ms" }}>
+              <Text variant="lead" tone="secondary" className="max-w-[56ch]">
+                Precision cold-forged and CNC-finished bolts, socket screws,
+                nuts, washers, and custom studs engineered for oil &amp; gas,
+                automotive, infrastructure, and heavy machinery assemblies.
               </Text>
             </div>
 
             <div
               data-enter
-              style={{ animationDelay: "255ms" }}
+              style={{ animationDelay: "240ms" }}
               className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-2"
             >
               <ButtonLink
@@ -108,31 +107,30 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Hero Specification Strip (4 concise cells) */}
+        {/* 5-Pillar Plant Trust & Capabilities Strip */}
         <div
-          aria-label="Core manufacturing specifications summary"
-          className="border-t border-charcoal border-b border-border-hairline bg-surface"
+          aria-label="Plant trust and manufacturing capabilities"
+          className="border-t-2 border-charcoal border-b border-border-hairline bg-surface"
         >
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-border-hairline">
-            {HERO_SPEC_CELLS.map((cell, index) => (
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-border-hairline">
+            {HERO_TRUST_CELLS.map((cell, index) => (
               <div
                 key={cell.label}
                 className={[
-                  "p-5 md:p-6 space-y-1.5",
-                  // Clean internal borders for 2x2 tablet layout without double lines
-                  index < 2 ? "sm:border-b sm:border-border-hairline lg:border-b-0" : "",
+                  "p-4 md:p-5 space-y-1",
+                  index < 4 ? "sm:border-b sm:border-border-hairline lg:border-b-0" : "",
                   index % 2 === 1 ? "sm:border-l sm:border-border-hairline lg:border-l-0" : "",
                 ]
                   .filter(Boolean)
                   .join(" ")}
               >
-                <dt className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                <dt className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange-text">
                   {cell.label}
                 </dt>
-                <dd className="font-heading text-[1.0625rem] leading-6 font-semibold text-charcoal tabular-nums">
+                <dd className="font-heading text-[0.9375rem] leading-5 font-bold text-charcoal tabular-nums">
                   {cell.value}
                 </dd>
-                <dd className="font-body text-[0.8125rem] leading-5 text-ink-secondary pt-0.5">
+                <dd className="font-body text-[0.75rem] leading-4 text-ink-secondary pt-0.5">
                   {cell.note}
                 </dd>
               </div>

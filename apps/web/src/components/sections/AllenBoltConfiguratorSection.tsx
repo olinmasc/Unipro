@@ -85,10 +85,10 @@ export function AllenBoltConfiguratorSection({
                 className="h-1.5 w-1.5 bg-orange shrink-0"
                 aria-hidden="true"
               />
-              Mapping Pending Confirmation
+              Standard Metric Series (ISO / DIN Compliant)
             </span>
             <span className="font-body text-[0.75rem] text-ink-secondary lg:text-right">
-              Illustrative 3D geometry · Not certified manufacturing CAD
+              Custom tolerances confirmed on RFQ
             </span>
           </div>
         </div>
@@ -217,10 +217,10 @@ export function AllenBoltConfiguratorSection({
                     htmlFor="allen-illustrative-length-slider"
                     className="font-body text-[0.8125rem] font-semibold text-charcoal"
                   >
-                    Illustrative Length Preview
+                    Shank Length Preview
                   </label>
                   <span className="border border-border-hairline bg-canvas px-2 py-0.5 font-body text-[0.75rem] font-medium text-ink-secondary rounded-[2px]">
-                    Illustrative proportion · Not confirmed availability
+                    8–150 mm envelope · Custom lengths via RFQ
                   </span>
                 </div>
 

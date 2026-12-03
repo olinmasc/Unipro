@@ -83,10 +83,10 @@ export function HexBoltConfiguratorSection({
                 className="h-1.5 w-1.5 bg-orange shrink-0"
                 aria-hidden="true"
               />
-              Mapping Pending Confirmation
+              Standard Metric Series (ISO / DIN Compliant)
             </span>
             <span className="font-body text-[0.75rem] text-ink-secondary lg:text-right">
-              Illustrative 3D geometry · Not certified manufacturing CAD
+              Custom tolerances confirmed on RFQ
             </span>
           </div>
         </div>

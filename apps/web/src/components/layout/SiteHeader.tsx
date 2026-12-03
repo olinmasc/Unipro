@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -9,7 +9,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { BrandLogo, ButtonLink, Container, Eyebrow, SoundToggle } from "@/components/ui";
+import { BrandLogo, Button, ButtonLink, Container, Eyebrow, SoundToggle } from "@/components/ui";
 import {
   CAPABILITY_NAV_ITEMS,
   PHASE_ONE_FAMILIES,
@@ -17,6 +17,12 @@ import {
   STAGE_TWO_SEARCH_INDEX,
 } from "@/data/navigation";
 import { cn } from "@/lib/cn";
+import {
+  getQueuedEnquiryItems,
+  getQueuedEnquiryServerSnapshot,
+  openRfqCartDrawer,
+  subscribeEnquiryBus,
+} from "@/lib/enquiry-bus";
 
 type ActiveMenu = "products" | "capabilities" | null;
 
@@ -32,6 +38,12 @@ export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const mobileCloseBtnRef = useRef<HTMLButtonElement>(null);
+  const rfqItems = useSyncExternalStore(
+    subscribeEnquiryBus,
+    getQueuedEnquiryItems,
+    getQueuedEnquiryServerSnapshot
+  );
+  const rfqCount = rfqItems.length;
 
   useEffect(() => {
     const onScroll = () => {
@@ -153,7 +165,7 @@ export function SiteHeader() {
             : "border-border-hairline"
         )}
       >
-        <Container className="flex h-16 lg:h-[72px] items-center justify-between gap-4">
+        <Container className="flex h-16 lg:h-[72px] items-center justify-between gap-2.5 xl:gap-4 lg:px-6 xl:px-10">
           {/* Left: Original UF Monogram + Unipro Fasteners Pvt. Ltd. Wordmark */}
           <Link
             href="/"
@@ -167,7 +179,7 @@ export function SiteHeader() {
           {/* Center: Desktop Primary Navigation (>= 1024px) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex h-full shrink-0 items-center gap-4 xl:gap-6"
+            className="hidden lg:flex h-full shrink-0 items-center gap-3 xl:gap-6"
           >
             {PRIMARY_NAV_LINKS.map((item) => {
               if (item.hasDropdown) {
@@ -235,16 +247,28 @@ export function SiteHeader() {
             </button>
 
             <div className="hidden md:block shrink-0">
-              <ButtonLink
-                href="/#enquiry"
-                onClick={closeAll}
+              <Button
+                type="button"
+                data-slot="header-rfq-trigger"
+                onClick={() => {
+                  closeAll();
+                  openRfqCartDrawer();
+                }}
                 variant="primary"
                 size="sm"
                 magnetic
-                className="h-10 px-3.5 xl:px-5 text-[0.8125rem] xl:text-[0.875rem] whitespace-nowrap"
+                className="h-10 px-3 xl:px-4 text-[0.8125rem] xl:text-[0.875rem] whitespace-nowrap"
               >
-                Request a Quote
-              </ButtonLink>
+                <span>Request a Quote</span>
+                {rfqCount > 0 && (
+                  <span
+                    data-slot="header-rfq-count"
+                    className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-[2px] bg-charcoal px-1.5 font-mono text-[0.6875rem] font-bold text-ink-on-dark tabular-nums"
+                  >
+                    {rfqCount}
+                  </span>
+                )}
+              </Button>
             </div>
 
             <button
@@ -282,10 +306,10 @@ export function SiteHeader() {
             <div className="grid grid-cols-12 gap-8">
               <div className="col-span-9 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline pb-3">
-                  <Eyebrow>PHASE 1 PRIORITY · EIGHT CORE PRODUCT FAMILIES</Eyebrow>
+                  <Eyebrow>PRECISION COLD-FORGED SERIES · EIGHT CORE PRODUCT FAMILIES</Eyebrow>
                   <div className="flex items-center gap-4">
                     <span className="text-[0.75rem] font-medium text-ink-secondary">
-                      Standard mappings &amp; dimensions subject to verification
+                      Standard Metric Series (ISO / DIN Compliant) · Custom Tolerances Confirmed on RFQ
                     </span>
                     <Link
                       href="/products"
@@ -362,8 +386,8 @@ export function SiteHeader() {
                       Central Product Catalogue
                     </p>
                     <p className="text-[0.75rem] leading-4 text-ink-secondary">
-                      Browse all eight Phase 1 families, transcribed dimensional
-                      tables, and interactive 3D models.
+                      Browse all eight cold-forged fastener families, metric
+                      dimensional tables, and interactive 3D models.
                     </p>
                   </div>
                 </div>
@@ -617,16 +641,21 @@ export function SiteHeader() {
 
           <div className="border-t border-border-hairline bg-surface p-4 md:p-6 space-y-3">
             <SoundToggle variant="drawer" />
-            <ButtonLink
-              href="/#enquiry"
-              onClick={closeAll}
+            <Button
+              type="button"
+              onClick={() => {
+                closeAll();
+                openRfqCartDrawer();
+              }}
               variant="primary"
               size="md"
               showArrow
               className="w-full"
             >
-              Request a Quote
-            </ButtonLink>
+              <span>
+                Request a Quote{rfqCount > 0 ? ` (${rfqCount})` : ""}
+              </span>
+            </Button>
             <p className="text-[0.75rem] text-ink-secondary text-center">
               Precision. Reliability. Engineering. · Est. 2000
             </p>
@@ -731,7 +760,7 @@ export function SiteHeader() {
             ) : (
               <div className="px-4 py-8 text-center space-y-1">
                 <p className="text-[0.875rem] font-medium text-charcoal">
-                  No matching Phase 1 entries for &ldquo;{searchQuery}&rdquo;
+                  No matching entries for &ldquo;{searchQuery}&rdquo;
                 </p>
                 <p className="text-[0.75rem] text-ink-secondary">
                   Try searching Hex Bolts, Allen Bolts, CSK, Button Head, Grub
@@ -742,7 +771,7 @@ export function SiteHeader() {
           </div>
 
           <div className="flex items-center justify-between border-t border-border-hairline bg-canvas px-4 py-2.5 text-[0.75rem] text-ink-secondary">
-            <span>Phase 1 Product Catalogue · Direct product pages</span>
+            <span>Standard Metric Catalogue · Direct product pages</span>
             <span className="tabular-nums">ESC to close</span>
           </div>
         </div>

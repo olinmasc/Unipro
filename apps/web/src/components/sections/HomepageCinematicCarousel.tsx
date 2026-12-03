@@ -290,7 +290,7 @@ export function HomepageCinematicCarousel() {
                         (registryEntry.supportedDiameters?.length ?? 1) - 1
                       ]
                     }
-                    ) on the product page · Mapping pending confirmation.
+                    ) on the product page · Custom tolerances confirmed on RFQ.
                   </p>
                 </div>
               ) : (

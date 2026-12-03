@@ -16,7 +16,8 @@ export type SoundCueName =
   | "hover"
   | "click"
   | "transition"
-  | "latch";
+  | "latch"
+  | "servo";
 
 export interface SoundDebugState {
   enabled: boolean;
@@ -47,6 +48,7 @@ class UniproSoundEngine {
     click: 0,
     transition: 0,
     latch: 0,
+    servo: 0,
   };
 
   private lifecycleBound = false;
@@ -428,6 +430,64 @@ class UniproSoundEngine {
   }
 
   /**
+   * Soft pneumatic/servo sweep (~140ms) paired with 3D Explode / Assemble motion.
+   */
+  playServoSwoosh(direction: "explode" | "assemble"): void {
+    if (!this.canPlay("servo", 120)) return;
+    const ctx = this.ensureContext();
+    const out = this.masterGain;
+    if (!ctx || !out || ctx.state === "suspended") return;
+
+    try {
+      const t = ctx.currentTime;
+      const startFreq = direction === "explode" ? 130 : 280;
+      const endFreq = direction === "explode" ? 290 : 120;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(startFreq, t);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, t + 0.13);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.036, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+
+      osc.connect(gain);
+      gain.connect(out);
+      osc.start(t);
+      osc.stop(t + 0.15);
+
+      if (this.noiseBuffer) {
+        const noise = ctx.createBufferSource();
+        const bp = ctx.createBiquadFilter();
+        const nGain = ctx.createGain();
+        noise.buffer = this.noiseBuffer;
+
+        bp.type = "bandpass";
+        bp.Q.setValueAtTime(1.5, t);
+        bp.frequency.setValueAtTime(direction === "explode" ? 320 : 920, t);
+        bp.frequency.exponentialRampToValueAtTime(
+          direction === "explode" ? 960 : 300,
+          t + 0.135
+        );
+
+        nGain.gain.setValueAtTime(0.0001, t);
+        nGain.gain.linearRampToValueAtTime(0.044, t + 0.025);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+
+        noise.connect(bp);
+        bp.connect(nGain);
+        nGain.connect(out);
+        noise.start(t);
+        noise.stop(t + 0.15);
+      }
+    } catch {
+      // Never block 3D playback transitions
+    }
+  }
+
+  /**
    * Ultra-low passive mechanical hum strictly during active 3D stage hover/focus.
    * Gently fades in over 400ms and stops cleanly when leaving or hiding the tab.
    */
@@ -548,4 +608,6 @@ export const playHoverTick = () => uniproSound.playHoverTick();
 export const playMechanicalClick = () => uniproSound.playMechanicalClick();
 export const playPageSweep = () => uniproSound.playPageSweep();
 export const playConfigLatch = () => uniproSound.playConfigLatch();
+export const playServoSwoosh = (direction: "explode" | "assemble") =>
+  uniproSound.playServoSwoosh(direction);
 export const setAmbientHum = (active: boolean) => uniproSound.setAmbientHum(active);

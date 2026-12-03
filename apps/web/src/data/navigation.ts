@@ -121,9 +121,9 @@ export const STAGE_TWO_SEARCH_INDEX: readonly SearchableEntry[] = [
   })),
   {
     id: "all-products-catalogue",
-    title: "All Phase 1 Products Catalogue",
+    title: "All Standard Metric Products Catalogue",
     category: "Catalogue",
-    detail: "Browse, search, and filter all eight Phase 1 fastener families",
+    detail: "Browse, search, and compare all eight cold-forged fastener families",
     href: "/products",
     keywords: ["catalogue", "catalog", "products", "all", "browse", "filter"],
   },

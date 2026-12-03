@@ -7,7 +7,7 @@ import { ProductCatalogueSection } from "@/components/sections/ProductCatalogueS
 export const metadata: Metadata = {
   title: "Product Catalogue",
   description:
-    "Explore all eight Phase 1 fastener families from Unipro Fasteners Pvt. Ltd., with transcribed catalogue dimensional references and interactive 3D engineering inspection.",
+    "Explore all eight precision cold-forged fastener families from Unipro Fasteners Pvt. Ltd., with standard metric dimensional tables and interactive 3D engineering inspection.",
 };
 
 export default function ProductsCataloguePage() {

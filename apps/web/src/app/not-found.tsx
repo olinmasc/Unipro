@@ -20,7 +20,7 @@ export default function NotFound() {
             <div className="max-w-2xl rounded-[2px] border-2 border-charcoal bg-surface p-8 md:p-10 space-y-5">
               <Eyebrow>ERROR 404 · SPECIFICATION NOT FOUND</Eyebrow>
               <Heading as="h1" variant="h1">
-                Requested page is outside our Phase 1 catalogue.
+                Requested page is outside our standard catalogue.
               </Heading>
               <Text variant="lead" tone="secondary">
                 The page or product route you requested could not be located.

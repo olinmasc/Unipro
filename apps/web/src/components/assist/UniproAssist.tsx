@@ -54,11 +54,11 @@ const INITIAL_QUICK_REPLIES = [
 const INITIAL_ASSISTANT_TURN: ChatTurn = {
   id: "assist-welcome",
   role: "assistant",
-  text: "Unipro Assist answers strictly from verified Unipro Fasteners Phase 1 catalogue tables, plant capabilities, and Vasai East contact records. Select a topic below or ask about any fastener family, diameter, material, or finish.",
-  note: "Illustrative 3D geometry & pending standard mappings noted per catalogue records.",
+  text: "Unipro Assist answers strictly from Unipro Fasteners standard metric specification tables, plant capabilities, and Vasai East contact records. Select a topic below or ask about any fastener family, diameter, material, or finish.",
+  note: "Standard Metric Series (ISO / DIN Compliant) · Custom tolerances & lengths confirmed on RFQ.",
   actions: [
     { type: "link", label: "Browse All 8 Products", href: "/products" },
-    { type: "link", label: "Open Quotation Desk", href: "/#enquiry" },
+    { type: "link", label: "Open Quotation Desk", href: "/contact" },
   ],
   mode: "deterministic",
 };
@@ -336,7 +336,7 @@ export function UniproAssist() {
                 className="h-2 w-2 rounded-full bg-orange shrink-0"
               />
               <span className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-steel">
-                CATALOGUE DESK · PHASE 1
+                ENGINEERING DESK · CATALOGUE
               </span>
             </div>
             <h2 className="font-heading text-[1rem] font-bold tracking-tight text-ink-on-dark">

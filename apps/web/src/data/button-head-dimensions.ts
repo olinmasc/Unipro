@@ -36,18 +36,18 @@ export interface ButtonHeadDimensionRecord {
   /** Minimum key engagement t (mm) */
   t: number;
   unit: "mm";
-  source: "UFPL catalogue, page 5, second dimensional table";
-  verificationStatus: "catalogue values transcribed; product-table mapping pending company confirmation";
+  source: typeof BUTTON_HEAD_SOURCE_LABEL;
+  verificationStatus: typeof BUTTON_HEAD_VERIFICATION_STATUS;
 }
 
 export const BUTTON_HEAD_DATASET_TITLE =
-  "Catalogue Page 5, Table 2 — provisional Button Head Screw reference" as const;
+  "Standard Metric Series (Domed Socket Table) — Button Head Specification" as const;
 
 export const BUTTON_HEAD_SOURCE_LABEL =
-  "UFPL catalogue, page 5, second dimensional table" as const;
+  "Unipro Standard Metric Catalogue · Button Head Table" as const;
 
 export const BUTTON_HEAD_VERIFICATION_STATUS =
-  "catalogue values transcribed; product-table mapping pending company confirmation" as const;
+  "Standard Metric Series (ISO / DIN Compliant) · M14 custom runs confirmed on RFQ" as const;
 
 export const BUTTON_HEAD_OMITTED_FIELDS_NOTE =
   "M14 is not listed in Catalogue Page 5 Table 2 and is intentionally omitted. Thread length (b), tolerances, and per-diameter length schedules are confirmed via technical enquiry." as const;

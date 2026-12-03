@@ -74,6 +74,7 @@ export {
   BASE_MATERIAL_PRESETS,
   DEFAULT_FINISH_ID,
   DEFAULT_MATERIAL_ID,
+  SHOWCASE_FINISH_SWATCHES,
   SURFACE_FINISH_PRESETS,
   createFastenerMaterialSet,
   resolveMaterialTone,
@@ -83,8 +84,10 @@ export type {
   FastenerMaterialSet,
   MaterialGradeId,
   MaterialToneSpec,
+  ShowcaseFinishSwatch,
   SurfaceFinishId,
   SurfaceFinishPreset,
+  SurfacePatternKind,
 } from "./materials/material-types";
 
 // Product Registry (All 8 Phase 1 Families)

@@ -2,6 +2,7 @@
 
 import {
   type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
   useCallback,
   useEffect,
   useMemo,
@@ -19,7 +20,11 @@ import {
 } from "lucide-react";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { cn } from "@/lib/cn";
-import { playConfigLatch, playMechanicalClick } from "@/lib/sound";
+import {
+  playConfigLatch,
+  playMechanicalClick,
+  playServoSwoosh,
+} from "@/lib/sound";
 import { evaluateCinematicTimeline } from "../animation/animation-math";
 import {
   type CinematicRuntimeProps,
@@ -180,6 +185,8 @@ export interface CinematicProductViewerProps {
   onSelectPart?: (partId: string | null) => void;
   /** Optional imperative handle allowing Hero actions to trigger playback or explode cleanly. */
   viewerHandleRef?: React.RefObject<CinematicViewerHandle | null>;
+  /** Optional dark-stage toolbar rendered cleanly inside the studio control deck. */
+  stageFooter?: ReactNode;
   className?: string;
 }
 
@@ -195,6 +202,7 @@ export function CinematicProductViewer({
   onToggleAnnotations,
   onSelectPart,
   viewerHandleRef,
+  stageFooter,
   className,
 }: CinematicProductViewerProps) {
   const entry = getRegisteredProduct(productId);
@@ -213,7 +221,7 @@ export function CinematicProductViewer({
   );
 
   const supportsAnnotations = entry.availableAnnotations.length > 0;
-  const [internalAnnotations, setInternalAnnotations] = useState(false);
+  const [internalAnnotations, setInternalAnnotations] = useState(true);
   const annotationsVisible = supportsAnnotations
     ? (configuration?.showAnnotations ?? internalAnnotations)
     : false;
@@ -277,7 +285,7 @@ export function CinematicProductViewer({
   }, [bumpWake, onToggleAnnotations, supportsAnnotations]);
 
   const handleExplode = useCallback(() => {
-    playConfigLatch();
+    playServoSwoosh("explode");
     setIsPlayingSequence(false);
     sequenceElapsedRef.current = 0;
     setSequenceHighlightPartId(null);
@@ -295,7 +303,7 @@ export function CinematicProductViewer({
   }, [bumpWake, profile, requestCustomPose]);
 
   const handleAssemble = useCallback(() => {
-    playConfigLatch();
+    playServoSwoosh("assemble");
     setIsPlayingSequence(false);
     sequenceElapsedRef.current = 0;
     setSequenceHighlightPartId(null);
@@ -838,6 +846,10 @@ export function CinematicProductViewer({
                 </p>
               )}
             </div>
+
+            {stageFooter && (
+              <div className="border-t border-[#2A2C28] pt-3">{stageFooter}</div>
+            )}
           </div>
         </>
       ) : (

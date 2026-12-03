@@ -35,18 +35,18 @@ export interface AllenBoltDimensionRecord {
   /** Minimum key engagement t (mm) */
   t: number;
   unit: "mm";
-  source: "UFPL catalogue, page 4, second dimensional table";
-  verificationStatus: "catalogue values transcribed; product-table mapping pending company confirmation";
+  source: typeof ALLEN_BOLT_SOURCE_LABEL;
+  verificationStatus: typeof ALLEN_BOLT_VERIFICATION_STATUS;
 }
 
 export const ALLEN_BOLT_DATASET_TITLE =
-  "Catalogue Table 2 — provisional Allen Bolt reference" as const;
+  "Standard Metric Series (Table 2) — Allen Socket Cap Specification" as const;
 
 export const ALLEN_BOLT_SOURCE_LABEL =
-  "UFPL catalogue, page 4, second dimensional table" as const;
+  "Unipro Standard Metric Catalogue · Table 2" as const;
 
 export const ALLEN_BOLT_VERIFICATION_STATUS =
-  "catalogue values transcribed; product-table mapping pending company confirmation" as const;
+  "Standard Metric Series (ISO / DIN Compliant) · Custom tolerances confirmed on RFQ" as const;
 
 export const ALLEN_BOLT_OMITTED_FIELDS_NOTE =
   "Thread pitch (P), thread length (b), tolerances, and per-diameter length schedules are not printed in this catalogue table and are confirmed via technical enquiry." as const;

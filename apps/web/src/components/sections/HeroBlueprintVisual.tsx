@@ -9,6 +9,7 @@ import {
   getHexBoltDimensionByDiameter,
 } from "@/data/hex-bolt-dimensions";
 import { cn } from "@/lib/cn";
+import { playConfigLatch, playHoverTick } from "@/lib/sound";
 
 type DimensionKey = "s" | "k" | "P" | "d" | "L";
 
@@ -55,6 +56,7 @@ export function HeroBlueprintVisual() {
 
   const selectDim = (dim: DimensionKey) => {
     if (activeDim !== dim) {
+      playConfigLatch();
       setActiveDim(dim);
     }
   };
@@ -94,7 +96,10 @@ export function HeroBlueprintVisual() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => selectDim(dim)}
-                onMouseEnter={() => setActiveDim(dim)}
+                onMouseEnter={() => {
+                  playHoverTick();
+                  setActiveDim(dim);
+                }}
                 className={cn(
                   "inline-flex h-8 min-w-[34px] items-center justify-center rounded-[2px] border px-2.5 font-body text-[0.75rem] font-semibold unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer",
                   isSelected
@@ -175,9 +180,10 @@ export function HeroBlueprintVisual() {
             />
             <polygon
               points="0,-54 46.8,-27 46.8,27 0,54 -46.8,27 -46.8,-27"
-              fill="#F5F3EE"
-              stroke="#242522"
+              fill={activeDim === "s" ? "rgba(232,117,50,0.12)" : "#F5F3EE"}
+              stroke={activeDim === "s" ? "#B84E12" : "#242522"}
               strokeWidth="1.5"
+              className="unipro-blueprint-stroke transition-colors duration-200"
             />
             <circle
               cx="0"
@@ -186,6 +192,7 @@ export function HeroBlueprintVisual() {
               fill="none"
               stroke="#242522"
               strokeWidth="1"
+              className="unipro-blueprint-stroke"
             />
             <circle
               cx="0"
@@ -243,6 +250,53 @@ export function HeroBlueprintVisual() {
 
           {/* RIGHT VIEW: Hex Bolt Side Elevation */}
           <g transform="translate(185, 170)">
+            {/* Active zone highlight overlays */}
+            {activeDim === "k" && (
+              <rect
+                x="-2"
+                y="-52"
+                width="40"
+                height="104"
+                fill="rgba(232,117,50,0.14)"
+                stroke="#E87532"
+                strokeWidth="1"
+              />
+            )}
+            {activeDim === "P" && (
+              <rect
+                x="148"
+                y="-26"
+                width="30"
+                height="52"
+                fill="rgba(232,117,50,0.14)"
+                stroke="#E87532"
+                strokeWidth="1"
+              />
+            )}
+            {activeDim === "d" && (
+              <rect
+                x="108"
+                y="-24"
+                width="144"
+                height="48"
+                fill="rgba(232,117,50,0.1)"
+                stroke="#E87532"
+                strokeWidth="1"
+                strokeDasharray="4 3"
+              />
+            )}
+            {activeDim === "L" && (
+              <rect
+                x="36"
+                y="-24"
+                width="216"
+                height="48"
+                fill="rgba(232,117,50,0.1)"
+                stroke="#E87532"
+                strokeWidth="1"
+                strokeDasharray="4 3"
+              />
+            )}
             <rect
               x="0"
               y="-50"
@@ -251,6 +305,7 @@ export function HeroBlueprintVisual() {
               fill="#F5F3EE"
               stroke="#242522"
               strokeWidth="1.5"
+              className="unipro-blueprint-stroke"
             />
             <line x1="0" y1="-25" x2="36" y2="-25" stroke="#242522" strokeWidth="1" />
             <line x1="0" y1="25" x2="36" y2="25" stroke="#242522" strokeWidth="1" />
@@ -260,6 +315,7 @@ export function HeroBlueprintVisual() {
               fill="#FFFFFF"
               stroke="#242522"
               strokeWidth="1.5"
+              className="unipro-blueprint-stroke"
             />
 
             <line x1="108" y1="-22" x2="108" y2="22" stroke="#A8AAA5" strokeWidth="1" />

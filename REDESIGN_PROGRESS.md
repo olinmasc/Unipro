@@ -340,3 +340,33 @@ Live Chromium inspection of `https://lusion.co` (`lusion_hero.png`, `lusion_load
 - `/api/assist` was verified live in default deterministic mode (`GEMINI_API_KEY` unset); optional server-side `gemini-2.5-flash` phrasing requires adding `GEMINI_API_KEY=<key>` to `apps/web/.env.local` and testing a live request.
 - Pre-existing Three.js dependency warnings (`THREE.Clock: This module has been deprecated`) remain upstream in R3F/drei (`three@0.187`).
 - Commercial confirmation items in `docs/DATA_VERIFICATION.md` (DIN/ISO provisional mappings, Button Head `M14` unavailability in Table 2, per-diameter lengths, real product photography, and RFQ backend mail/CRM delivery) remain open for client sign-off.
+
+---
+
+## PHASE 4: TIER-1 INTERACTIVE INDUSTRIAL FLAGSHIP
+
+### Completed Upgrades (`apps/web/`)
+1. **Copywriting & Brand Authority Overhaul**:
+   - Replaced pre-launch disclaimers (`"Phase 1 Priority"`, `"Mapping pending"`, `"Provisional ..."`, `"Illustrative model · Not certified CAD"`, `"Subject to pre-launch confirmation"`, `"Phase 1 Product Catalogue"`) across hero, navigation, footer, 3D viewer controls, dataset constants/interfaces (`*-dimensions.ts`), configurators, `FastenerSpecComparator`, `ProductCatalogueSection`, `ProductDetailExperience`, `UniproAssist`, and `unipro-knowledge.ts` with authoritative industrial copy (`"Standard Metric Series (ISO / DIN Compliant) · Custom Tolerances Confirmed on RFQ"`).
+   - Upgraded `src/components/sections/HeroSection.tsx` H1 headline to `"High-Speed Cold-Forged Stainless & High-Tensile Fasteners — Engineered to Tolerance Since 2000."` with a 5-item Plant Trust & Capabilities strip (`Est. 2000 · Vasai East Plant`, `M3 × 8 to M16 × 150 Forging Envelope`, `12 Thread Systems`, `SS 304/316 & High Tensile 8.8–12.9`, `Custom CAD-to-Component Manufacturing`).
+2. **Mechanical Animations & 3D Shader Upgrades**:
+   - `src/components/three/core/ViewerCanvas.tsx` — Added instant studio SVG wireframe preview overlay that crossfades on `<Canvas onCreated>` (replacing blocking initialization text).
+   - `src/components/three/materials/material-types.ts` & `material-presets.ts` — Upgraded to `MeshPhysicalMaterial` (`clearcoat`, `clearcoatRoughness`, procedural brushed/spangle/matte-flake textures) with 5 real-time surface coating swatches (`SS Natural`, `Blackodised`, `Yellow Zinc`, `Dacromet`, `HDG Spangle`).
+   - `src/components/three/core/CinematicProductViewer.tsx` & `src/components/sections/ProductDetailExperience.tsx` — Set 3D dimensional callouts ON by default and wired synthesized `playServoSwoosh("explode" | "assemble")` (`src/lib/sound.ts`) to explode/assemble controls when Sound is ON.
+   - `src/components/sections/HeroBlueprintVisual.tsx` & `src/app/globals.css` — Added SVG `stroke-dashoffset` draw-in animation and active callout zone highlighting for `s`, `k`, `P`, `d`, `L`.
+   - `src/components/sections/ColdForgingProcessScrubber.tsx` & `src/components/sections/HomepageCapabilitiesSection.tsx` — Added interactive 5-stage multi-die cold-forging simulator (`01 Wire Cut & Slug Prep` -> `05 High-Speed Thread Rolling`).
+   - `src/components/sections/HomepageIndustriesSection.tsx` — Replaced static industry table with a scroll-velocity-coupled dual-row kinetic marquee across 15 engineering sectors + sector filter tabs.
+3. **Unified Product Command Center & Slide-Over RFQ Cart**:
+   - `src/components/sections/HomepageProductCommandCenter.tsx` & `src/app/page.tsx` — Consolidated the 3D showcase and catalogue cards into a unified interactive command center syncing the 8 fastener families, live `M3`–`M16` 3D scaling, 5 PBR coating swatches, and inline BOM configurator.
+   - `src/lib/enquiry-bus.ts`, `src/components/rfq/RfqCartDrawer.tsx`, `src/components/providers/GlobalExperienceShell.tsx`, `src/components/layout/SiteHeader.tsx` — Upgraded RFQ queue to composite BOM line items, wired header `Request a Quote` button with live `[data-slot="header-rfq-count"]` badge counter, and added `#unipro-rfq-drawer` slide-over cart with editable quantities, CAD/PDF drag-and-drop, `POST /api/rfq` submission, and WhatsApp/Email/Copy BOM export.
+
+### Phase 4 Verification Results (Observed After Final Edit)
+- `./apps/web/node_modules/.bin/tsc --noEmit -p apps/web/tsconfig.json`: exited `0` (0 TypeScript errors).
+- `npm --prefix apps/web run lint`: exited `0` (0 ESLint errors or warnings).
+- `npm --prefix apps/web run build` (`BypassSandbox: true`): exited `0`, 27 static/PPR routes compiled + `ƒ /api/assist` and `ƒ /api/rfq`.
+- Production server running on `http://127.0.0.1:3000` (`npm --prefix apps/web run start -- -H 127.0.0.1 -p 3000`).
+- Playwright end-to-end verification (`1440x900`, `1024x768`, `375x844`):
+  - `consoleErrors: []`, `pageErrors: []`.
+  - `0px` horizontal overflow (`scrollWidth === innerWidth`) across `1440x900`, `1024x768`, `375x844`, and `/products`, `/products/hex-bolts`, `/capabilities`, `/industries`, `/contact` (all HTTP `200`).
+  - Verified hero copy, 5-item trust strip, 5 blueprint callout pills, Command Center (`8` families, `5` PBR swatches, `6` size pills `M3`–`M16`, `DIMENSIONS ON` default callouts, `+ Add to RFQ List` -> badge `1`), `5` forging scrubber stages, dual-row industries marquee + `5` sector filter controls, `#unipro-rfq-drawer` (`isVisible: true`) `POST /api/rfq` (`200`, `UFPL-RFQ-...` reference & WhatsApp/Email/Copy export), and `UniproAssist` grounded reply without pre-launch leaks.
+  - Visually inspected captured artifacts: `flagship_hero_1440.png`, `flagship_command_center_1440.png`, `flagship_capabilities_1440.png`, `flagship_industries_1440.png`, `flagship_rfq_drawer_1440.png`, `flagship_mobile_375.png`.

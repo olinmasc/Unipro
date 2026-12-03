@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 import { UniproAssist } from "@/components/assist/UniproAssist";
+import { RfqCartDrawer } from "@/components/rfq/RfqCartDrawer";
 import { playPageSweep, setAmbientHum } from "@/lib/sound";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 
@@ -30,6 +31,7 @@ export function GlobalExperienceShell({ children }: { children: ReactNode }) {
   return (
     <SmoothScrollProvider>
       {children}
+      <RfqCartDrawer />
       <UniproAssist />
     </SmoothScrollProvider>
   );

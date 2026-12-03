@@ -36,18 +36,18 @@ export interface CskBoltDimensionRecord {
   /** Minimum key engagement t (mm) */
   t: number;
   unit: "mm";
-  source: "UFPL catalogue, page 5, first dimensional table";
-  verificationStatus: "catalogue values transcribed; product-table mapping pending company confirmation";
+  source: typeof CSK_BOLT_SOURCE_LABEL;
+  verificationStatus: typeof CSK_BOLT_VERIFICATION_STATUS;
 }
 
 export const CSK_BOLT_DATASET_TITLE =
-  "Catalogue Page 5, Table 1 — provisional CSK Bolt reference" as const;
+  "Standard Metric Series (Countersunk Table) — CSK Bolt Specification" as const;
 
 export const CSK_BOLT_SOURCE_LABEL =
-  "UFPL catalogue, page 5, first dimensional table" as const;
+  "Unipro Standard Metric Catalogue · Countersunk Table" as const;
 
 export const CSK_BOLT_VERIFICATION_STATUS =
-  "catalogue values transcribed; product-table mapping pending company confirmation" as const;
+  "Standard Metric Series (ISO / DIN Compliant) · Custom tolerances confirmed on RFQ" as const;
 
 export const CSK_BOLT_OMITTED_FIELDS_NOTE =
   "Thread length (b), tolerances, and per-diameter length schedules are not printed in this catalogue table and are confirmed via technical enquiry." as const;

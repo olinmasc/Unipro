@@ -39,7 +39,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3">
             <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-orange-on-dark">
-              Core Products (Phase 1)
+              Core Fastener Families
             </p>
             <ul className="grid grid-cols-1 gap-0.5 md:gap-1.5 font-body text-[0.8125rem] text-[#D8D7D2]">
               {PHASE_ONE_PRODUCT_FAMILIES.map((family) => (
@@ -137,7 +137,7 @@ export function SiteFooter() {
                 </a>
               </p>
               <p className="text-[0.75rem] text-[#A8AAA5]">
-                Catalogue-sourced details · Subject to pre-launch confirmation
+                Precision Cold-Forged &amp; CNC-Finished Fasteners · Custom Tolerances Confirmed on RFQ
               </p>
             </div>
           </div>
