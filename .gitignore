@@ -1,0 +1,15 @@
+# Dependencies & build artifacts
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# OS & environment
+.DS_Store
+.env*
+*.pem
+
+# Tooling & test caches
+.playwright-cli/
+.impeccable/

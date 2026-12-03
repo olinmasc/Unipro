@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette (BRAND_GUIDELINES.md) */
+  --color-bg-canvas: #F5F3EE;
+  --color-text-primary: #242522;
+  --color-accent-primary: #E87532;
+  --color-secondary-grey: #A8AAA5;
+  --color-surface-white: #FFFFFF;
+
+  /* Extended Neutral & Functional UI Tokens (DESIGN_SYSTEM.md) */
+  --color-surface-subtle: #ECE9E2;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-dark: #242522;
+  --color-surface-dark-elevated: #2F302C;
+  --color-border-hairline: #D8D7D2;
+  --color-border-strong: #A8AAA5;
+  --color-border-dark: #3C3E39;
+  --color-text-secondary: #575953;
+  --color-text-muted: #6E706A;
+  --color-text-on-dark: #F5F3EE;
+  --color-accent-hover: #D46322;
+  --color-accent-text-accessible: #B84E12;
+  --color-accent-tint: #FDF2EB;
+
+  /* Semantic Status Tokens */
+  --color-status-success: #2D6A4F;
+  --color-status-success-bg: #EBF5F0;
+  --color-status-warning: #9C6214;
+  --color-status-warning-bg: #FBF4E8;
+  --color-status-error: #B42318;
+  --color-status-error-bg: #FEF3F2;
+  --color-status-info: #334E68;
+  --color-status-info-bg: #EEF3F7;
+
+  /* Spacing & Layout */
+  --container-max-width: 1360px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Elevation (Reserved for Overlays & Modals Only) */
+  --shadow-overlay: 0 8px 24px rgba(36, 37, 34, 0.08);
+  --shadow-modal: 0 16px 40px rgba(36, 37, 34, 0.14);
+
+  /* Motion Curves */
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Tailwind Colour Mappings */
+  --color-canvas: var(--color-bg-canvas);
+  --color-charcoal: var(--color-text-primary);
+  --color-orange: var(--color-accent-primary);
+  --color-orange-hover: var(--color-accent-hover);
+  --color-orange-text: var(--color-accent-text-accessible);
+  --color-orange-tint: var(--color-accent-tint);
+  --color-steel: var(--color-secondary-grey);
+  --color-surface: var(--color-surface-white);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-surface-dark: var(--color-surface-dark);
+  --color-surface-dark-elevated: var(--color-surface-dark-elevated);
+  --color-border-hairline: var(--color-border-hairline);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-dark: var(--color-border-dark);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+  --color-ink-on-dark: var(--color-text-on-dark);
+
+  /* Breakpoints */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+
+  /* Radii */
+  --radius-industrial: var(--radius-sm);
+  --radius-panel: var(--radius-md);
+
+  /* Shadows */
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-modal: var(--shadow-modal);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(232, 117, 50, 0.22);
+    color: var(--color-text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: inherit;
+  }
+
+  /* Universal accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@keyframes unipro-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-enter] {
+  animation: unipro-enter 480ms var(--ease-reveal) both;
+}
+
+@keyframes unipro-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.unipro-panel-in {
+  animation: unipro-panel-in 260ms var(--ease-reveal) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

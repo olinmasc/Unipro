@@ -1,0 +1,139 @@
+import Link from "next/link";
+import {
+  type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
+  type ReactNode,
+} from "react";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/cn";
+
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "dark-primary"
+  | "editorial-link"
+  | "icon";
+
+export type ButtonSize = "sm" | "md" | "lg";
+
+const BASE_CLASSES =
+  "inline-flex items-center justify-center gap-2 font-body font-semibold rounded-[2px] transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-[1px] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer";
+
+const VARIANT_CLASSES: Record<ButtonVariant, string> = {
+  primary:
+    "bg-orange text-charcoal border border-orange hover:bg-orange-hover hover:border-orange-text",
+  secondary:
+    "bg-charcoal text-ink-on-dark border border-charcoal hover:bg-[#383A35] hover:border-[#383A35]",
+  outline:
+    "bg-transparent text-charcoal border border-border-strong hover:bg-surface-subtle hover:border-charcoal",
+  "dark-primary":
+    "bg-orange text-charcoal border border-orange hover:bg-[#F08A4E] hover:border-[#F08A4E]",
+  "editorial-link":
+    "group bg-transparent text-charcoal border-b border-orange rounded-none px-0 hover:text-orange-text hover:border-orange-text",
+  icon:
+    "bg-surface text-charcoal border border-border-hairline hover:bg-surface-subtle hover:border-charcoal",
+};
+
+const SIZE_CLASSES: Record<ButtonSize, string> = {
+  sm: "h-9 px-4 text-[0.8125rem] leading-none",
+  md: "h-11 px-6 text-[0.875rem] leading-none",
+  lg: "h-[52px] px-8 text-[0.9375rem] leading-none",
+};
+
+const ICON_SIZE_CLASSES: Record<ButtonSize, string> = {
+  sm: "h-9 w-9 p-0",
+  md: "h-11 w-11 p-0",
+  lg: "h-[52px] w-[52px] p-0",
+};
+
+const LINK_SIZE_CLASSES: Record<ButtonSize, string> = {
+  sm: "py-1 text-[0.8125rem] leading-tight",
+  md: "py-1.5 text-[0.875rem] leading-tight",
+  lg: "py-2 text-[0.9375rem] leading-tight",
+};
+
+function getButtonClassName(
+  variant: ButtonVariant,
+  size: ButtonSize,
+  className?: string
+) {
+  const sizeClass =
+    variant === "icon"
+      ? ICON_SIZE_CLASSES[size]
+      : variant === "editorial-link"
+        ? LINK_SIZE_CLASSES[size]
+        : SIZE_CLASSES[size];
+
+  return cn(BASE_CLASSES, VARIANT_CLASSES[variant], sizeClass, className);
+}
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  showArrow?: boolean;
+  children: ReactNode;
+}
+
+export function Button({
+  variant = "primary",
+  size = "md",
+  showArrow = false,
+  type = "button",
+  children,
+  className,
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={getButtonClassName(variant, size, className)}
+      {...props}
+    >
+      <span>{children}</span>
+      {(showArrow || variant === "editorial-link") && (
+        <ArrowRight
+          className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-1"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+      )}
+    </button>
+  );
+}
+
+export interface ButtonLinkProps
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
+  href: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  showArrow?: boolean;
+  children: ReactNode;
+}
+
+export function ButtonLink({
+  href,
+  variant = "primary",
+  size = "md",
+  showArrow = false,
+  children,
+  className,
+  ...props
+}: ButtonLinkProps) {
+  return (
+    <Link
+      href={href}
+      className={getButtonClassName(variant, size, className)}
+      {...props}
+    >
+      <span>{children}</span>
+      {(showArrow || variant === "editorial-link") && (
+        <ArrowRight
+          className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-1"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+      )}
+    </Link>
+  );
+}
