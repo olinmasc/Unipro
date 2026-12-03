@@ -66,7 +66,7 @@ const FORGING_STAGES: readonly ForgingStageSpec[] = [
     description:
       "High-tonnage closed dies extrude the six-flat hexagonal head profile to tight across-flats (s) and head height (k) tolerances without cutting fibers.",
     stopProgress: 50,
-    videoStop: 0.36,
+    videoStop: 0.33,
   },
   {
     id: 3,
@@ -78,7 +78,7 @@ const FORGING_STAGES: readonly ForgingStageSpec[] = [
     description:
       "Precision trimming dies shear excess flash, form the under-head washer bearing face and stress-relief fillet, and chamfer the shank tip.",
     stopProgress: 75,
-    videoStop: 0.52,
+    videoStop: 0.43,
   },
   {
     id: 4,
@@ -90,7 +90,7 @@ const FORGING_STAGES: readonly ForgingStageSpec[] = [
     description:
       "Hardened dies cold-displace material into 60° helical thread roots, compacting grain fibers along pitch flanks for tensile fatigue life.",
     stopProgress: 100,
-    videoStop: 0.78,
+    videoStop: 0.60,
   },
 ];
 
@@ -232,9 +232,9 @@ function interpolateGeometry(progress: number): KeyframeGeometry {
 /** Maps normalized video time ratio (0..1) into simulator stage index (0..4). */
 function stageIndexFromVideoRatio(ratio: number): number {
   if (ratio < 0.14) return 0;
-  if (ratio < 0.30) return 1;
-  if (ratio < 0.45) return 2;
-  if (ratio < 0.64) return 3;
+  if (ratio < 0.28) return 1;
+  if (ratio < 0.40) return 2;
+  if (ratio < 0.54) return 3;
   return 4;
 }
 
@@ -269,10 +269,13 @@ export function ColdForgingSimulator() {
   const lastStageIdxRef = useRef<number>(0);
 
   const uid = useId().replace(/:/g, "");
-  const activeStageIndex = Math.max(
-    0,
-    Math.min(FORGING_STAGES.length - 1, Math.round(progress / 25))
-  );
+  const activeStageIndex =
+    viewMode === "cinema"
+      ? stageIndexFromVideoRatio(clamp01(progress / 100))
+      : Math.max(
+          0,
+          Math.min(FORGING_STAGES.length - 1, Math.round(progress / 25))
+        );
   const activeStage = FORGING_STAGES[activeStageIndex];
 
   useEffect(() => {
@@ -485,7 +488,7 @@ export function ColdForgingSimulator() {
         if (audioRef.current) {
           syncAudioToTime(targetSec, !pauseAuto && soundEnabled);
         }
-        setProgress(spec.stopProgress);
+        setProgress(spec.videoStop * 100);
         return;
       }
 
@@ -817,7 +820,7 @@ export function ColdForgingSimulator() {
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => jumpToStage(idx, viewMode === "schematic")}
+              onClick={() => jumpToStage(idx, true)}
               className={cn(
                 "snap-start shrink-0 min-w-[186px] md:min-w-0 flex items-center gap-2.5 rounded-[2px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F97316]",
                 isSelected
@@ -902,7 +905,7 @@ export function ColdForgingSimulator() {
 
           {/* Stage Viewport */}
           {viewMode === "cinema" ? (
-            <div className="relative w-full aspect-[2/1] overflow-hidden rounded-[2px] border border-[#18181C] bg-[#0A0A0C]">
+            <div className="relative w-full aspect-[2.25/1] overflow-hidden rounded-[2px] border border-[#18181C] bg-[#0A0A0C]">
               {/* Precisely Cropped Muted Looping MP4 Isolation */}
               <video
                 ref={videoRef}
@@ -921,10 +924,10 @@ export function ColdForgingSimulator() {
                 aria-label="Multi-stage cold forging simulation animation"
                 className="pointer-events-none absolute max-w-none contrast-[1.06] saturate-[1.08]"
                 style={{
-                  width: "184%",
+                  width: "126%",
                   height: "auto",
-                  left: "-13%",
-                  top: "-58%",
+                  left: "-11%",
+                  top: "-18%",
                 }}
               />
 
@@ -934,8 +937,8 @@ export function ColdForgingSimulator() {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background: [
-                    "linear-gradient(to bottom, #0A0A0C 0%, rgba(10,10,12,0.72) 10%, rgba(10,10,12,0) 24%, rgba(10,10,12,0) 78%, rgba(10,10,12,0.82) 92%, #0A0A0C 100%)",
-                    "linear-gradient(to right, #0A0A0C 0%, rgba(10,10,12,0.55) 7%, rgba(10,10,12,0) 18%, rgba(10,10,12,0) 84%, rgba(10,10,12,0.72) 94%, #0A0A0C 100%)",
+                    "linear-gradient(to bottom, #0A0A0C 0%, rgba(10,10,12,0.78) 8%, rgba(10,10,12,0) 20%, rgba(10,10,12,0) 80%, rgba(10,10,12,0.85) 92%, #0A0A0C 100%)",
+                    "linear-gradient(to right, #0A0A0C 0%, rgba(10,10,12,0.65) 5%, rgba(10,10,12,0) 14%, rgba(10,10,12,0) 86%, rgba(10,10,12,0.65) 95%, #0A0A0C 100%)",
                   ].join(", "),
                 }}
               />
@@ -958,8 +961,8 @@ export function ColdForgingSimulator() {
                 className="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#F97316]/60"
               />
 
-              {/* Subtle Live Stage & Unmute Pill */}
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+              {/* Subtle Live Stage & Unmute Pill (Hidden on mobile so bolt remains 100% unobstructed) */}
+              <div className="hidden sm:flex absolute bottom-3 left-3 right-3 items-center justify-between gap-2">
                 <span className="rounded-[2px] border border-[#26262B] bg-[#0A0A0C]/85 px-2 py-0.5 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
                   {activeStage.index} / 05 · LIVE FORGE PASS
                 </span>
@@ -1279,8 +1282,5 @@ export function ColdForgingSimulator() {
     </section>
   );
 }
-
-export default ColdForgingSimulator;
-
 
 export default ColdForgingSimulator;
