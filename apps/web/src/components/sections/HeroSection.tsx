@@ -6,6 +6,7 @@ import {
   Section,
   Text,
 } from "@/components/ui";
+import { IndustrialFluidField } from "@/components/three";
 import { HeroBlueprintVisual } from "./HeroBlueprintVisual";
 
 const HERO_SPEC_CELLS = [
@@ -33,38 +34,53 @@ const HERO_SPEC_CELLS = [
 
 export function HeroSection() {
   return (
-    <Section surface="canvas" spacing="none" className="pt-10 pb-0 md:pt-14 lg:pt-16">
-      <Container>
+    <Section
+      surface="canvas"
+      spacing="none"
+      className="relative overflow-hidden pt-10 pb-8 md:pt-14 md:pb-10 lg:pt-16"
+    >
+      <IndustrialFluidField tone="light" className="z-0" />
+      <Container className="relative z-10">
         {/* Asymmetric 7 / 5 Editorial Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-12 lg:pb-16">
           <div className="lg:col-span-7 space-y-6">
-            <div data-enter style={{ animationDelay: "20ms" }}>
+            <div data-enter style={{ animationDelay: "15ms" }}>
               <Eyebrow>INDUSTRIAL FASTENERS MANUFACTURING · EST. 2000</Eyebrow>
             </div>
 
-            <Heading as="h1" variant="display-xl" className="overflow-hidden">
-              <span data-enter className="inline-block" style={{ animationDelay: "60ms" }}>
-                Precision.
+            <Heading as="h1" variant="display-xl" className="max-w-[14ch]">
+              <span className="inline-block overflow-hidden align-bottom pb-1">
+                <span data-headline-enter className="inline-block" style={{ animationDelay: "40ms" }}>
+                  Precision.
+                </span>
               </span>{" "}
-              <span data-enter className="inline-block" style={{ animationDelay: "130ms" }}>
-                Reliability.
+              <span className="inline-block overflow-hidden align-bottom pb-1">
+                <span data-headline-enter className="inline-block" style={{ animationDelay: "95ms" }}>
+                  Reliability.
+                </span>
               </span>{" "}
-              <span data-enter className="inline-block text-orange-text" style={{ animationDelay: "200ms" }}>
-                Engineering.
+              <span className="inline-block overflow-hidden align-bottom pb-1">
+                <span
+                  data-headline-enter
+                  className="inline-block text-orange-text"
+                  style={{ animationDelay: "150ms" }}
+                >
+                  Engineering.
+                </span>
               </span>
             </Heading>
 
-            <div data-enter style={{ animationDelay: "260ms" }}>
-              <Text variant="lead" tone="secondary" measure>
+            <div data-enter style={{ animationDelay: "200ms" }}>
+              <Text variant="lead" tone="secondary" className="max-w-[54ch]">
                 Manufacturers of stainless steel and high tensile fasteners,
-                combining multi-stage cold-forging technology with
-                engineering-focused custom solutions.
+                combining multi-stage cold forging with custom engineering
+                specifications.
               </Text>
             </div>
 
             <div
               data-enter
-              style={{ animationDelay: "320ms" }}
+              style={{ animationDelay: "255ms" }}
               className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-2"
             >
               <ButtonLink
@@ -80,13 +96,14 @@ export function HeroSection() {
                 href="#enquiry"
                 variant="primary"
                 size="lg"
+                magnetic
               >
                 Request a Quotation
               </ButtonLink>
             </div>
           </div>
 
-          <div data-enter style={{ animationDelay: "90ms" }} className="lg:col-span-5">
+          <div data-enter style={{ animationDelay: "70ms" }} className="lg:col-span-5">
             <HeroBlueprintVisual />
           </div>
         </div>
@@ -109,13 +126,13 @@ export function HeroSection() {
                   .filter(Boolean)
                   .join(" ")}
               >
-                <dt className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                <dt className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                   {cell.label}
                 </dt>
                 <dd className="font-heading text-[1.0625rem] leading-6 font-semibold text-charcoal tabular-nums">
                   {cell.value}
                 </dd>
-                <dd className="font-body text-[0.75rem] leading-4 text-ink-secondary pt-0.5">
+                <dd className="font-body text-[0.8125rem] leading-5 text-ink-secondary pt-0.5">
                   {cell.note}
                 </dd>
               </div>

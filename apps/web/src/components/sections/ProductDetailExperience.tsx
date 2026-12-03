@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
+import { playConfigLatch } from "@/lib/sound";
 import {
   CinematicProductViewer,
   type CinematicViewerHandle,
@@ -18,6 +19,7 @@ import {
   Eyebrow,
   HairlineDivider,
   Heading,
+  ScrollReveal,
   Section,
   Text,
 } from "@/components/ui";
@@ -370,6 +372,7 @@ export function ProductDetailExperience({
     registryEntry.supportedDiameters;
 
   const handleSelectDiameter = (dia: string) => {
+    playConfigLatch();
     if (productId === "hex-bolts") setHexDiameter(dia as HexBoltDiameterLabel);
     else if (productId === "allen-bolts")
       setAllenDiameter(dia as AllenBoltDiameterLabel);
@@ -403,6 +406,7 @@ export function ProductDetailExperience({
           >
             <Link
               href="/"
+              transitionTypes={["nav-back"]}
               className="transition-colors hover:text-charcoal focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
             >
               Home
@@ -410,6 +414,7 @@ export function ProductDetailExperience({
             <span aria-hidden="true">/</span>
             <Link
               href="/products"
+              transitionTypes={["nav-back"]}
               className="transition-colors hover:text-charcoal focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
             >
               Products
@@ -418,7 +423,10 @@ export function ProductDetailExperience({
             <span className="font-semibold text-charcoal">{product.name}</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+          <div
+            data-enter
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end"
+          >
             <div className="lg:col-span-8 space-y-3">
               <Eyebrow>
                 PHASE 1 CATALOGUE · {product.productFamily.toUpperCase()}
@@ -426,7 +434,7 @@ export function ProductDetailExperience({
               <Heading as="h1" variant="h1">
                 {product.name}
               </Heading>
-              <Text variant="lead" tone="secondary" measure>
+              <Text variant="lead" tone="secondary" className="max-w-[58ch]">
                 {product.engineeringOverview}
               </Text>
             </div>
@@ -436,7 +444,7 @@ export function ProductDetailExperience({
                 <button
                   type="button"
                   onClick={handleHeroPlayAnimation}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-charcoal bg-charcoal px-4 font-body text-[0.875rem] font-semibold text-ink-on-dark transition-colors duration-150 hover:bg-charcoal/90 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-charcoal bg-charcoal px-4 font-body text-[0.875rem] font-semibold text-ink-on-dark unipro-press unipro-hover-lift hover:bg-charcoal/90 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
                 >
                   <Play
                     className="h-4 w-4 text-orange shrink-0"
@@ -451,12 +459,13 @@ export function ProductDetailExperience({
                   variant="primary"
                   size="md"
                   showArrow
+                  magnetic
                 >
                   Request a Quote
                 </ButtonLink>
               </div>
 
-              <span className="inline-flex items-center gap-2 border border-border-strong bg-surface px-2.5 py-1 font-body text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-charcoal rounded-[2px]">
+              <span className="inline-flex items-center gap-2 border border-border-strong bg-surface px-2.5 py-1 font-body text-[0.75rem] font-semibold uppercase tracking-[0.04em] text-charcoal rounded-[2px]">
                 <span
                   className="h-1.5 w-1.5 bg-orange shrink-0"
                   aria-hidden="true"
@@ -499,36 +508,39 @@ export function ProductDetailExperience({
               />
 
               {animationProfile && (
-                <div className={cn("grid gap-3", zoneGridCols)}>
+                <div className={cn("grid border border-border-hairline bg-surface rounded-[2px] divide-y sm:divide-y-0 sm:divide-x divide-border-hairline", zoneGridCols)}>
                   {animationProfile.parts.map((part, index) => {
                     const isFocused = selectedPartId === part.id;
                     return (
-                      <div
+                      <button
                         key={part.id}
+                        type="button"
+                        aria-pressed={isFocused}
+                        onClick={() => cinematicHandleRef.current?.focusPart(part.id)}
                         className={cn(
-                          "border rounded-[2px] bg-surface px-3.5 py-3 space-y-1.5 transition-colors duration-150",
+                          "px-3.5 py-3 space-y-1.5 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-[-2px]",
                           isFocused
-                            ? "border-orange shadow-[inset_0_2px_0_#E87532]"
-                            : "border-border-hairline"
+                            ? "bg-orange-tint/45 shadow-[inset_0_2px_0_#E87532]"
+                            : "bg-surface hover:bg-canvas/70"
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary tabular-nums">
+                          <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-ink-secondary tabular-nums">
                             0{index + 1} / ZONE
                           </span>
                           {isFocused && (
-                            <span className="font-body text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-orange-text">
+                            <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.04em] text-orange-text">
                               Focused
                             </span>
                           )}
                         </div>
-                        <h2 className="font-heading text-[0.875rem] font-semibold text-charcoal">
+                        <span className="block font-heading text-[0.875rem] font-semibold text-charcoal">
                           {part.label}
-                        </h2>
+                        </span>
                         <p className="font-body text-[0.75rem] font-medium text-charcoal tabular-nums">
                           {getPartSpecLine(part.id)}
                         </p>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -573,7 +585,7 @@ export function ProductDetailExperience({
                               aria-checked={isSelected}
                               onClick={() => handleSelectDiameter(dia)}
                               className={cn(
-                                "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[2px] border px-2 font-body text-[0.875rem] font-semibold tabular-nums transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                                "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[2px] border px-2 font-body text-[0.875rem] font-semibold tabular-nums unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                                 isSelected
                                   ? "border-charcoal bg-charcoal text-ink-on-dark"
                                   : "border-border-hairline bg-canvas/50 text-charcoal hover:border-charcoal hover:bg-surface-subtle"
@@ -618,9 +630,12 @@ export function ProductDetailExperience({
                               key={item.id}
                               type="button"
                               aria-pressed={isSelected}
-                              onClick={() => setWasherVariant(item.id)}
+                              onClick={() => {
+                                playConfigLatch();
+                                setWasherVariant(item.id);
+                              }}
                               className={cn(
-                                "inline-flex min-h-[44px] items-center justify-between rounded-[2px] border px-3.5 font-body text-[0.8125rem] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                                "inline-flex min-h-[44px] items-center justify-between rounded-[2px] border px-3.5 font-body text-[0.8125rem] font-semibold unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                                 isSelected
                                   ? "border-charcoal bg-charcoal text-ink-on-dark"
                                   : "border-border-hairline bg-canvas/50 text-charcoal hover:border-charcoal hover:bg-surface-subtle"
@@ -657,9 +672,12 @@ export function ProductDetailExperience({
                               key={item.id}
                               type="button"
                               aria-pressed={isSelected}
-                              onClick={() => setStudVariant(item.id)}
+                              onClick={() => {
+                                playConfigLatch();
+                                setStudVariant(item.id);
+                              }}
                               className={cn(
-                                "inline-flex min-h-[44px] items-center justify-between rounded-[2px] border px-3.5 font-body text-[0.8125rem] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                                "inline-flex min-h-[44px] items-center justify-between rounded-[2px] border px-3.5 font-body text-[0.8125rem] font-semibold unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                                 isSelected
                                   ? "border-charcoal bg-charcoal text-ink-on-dark"
                                   : "border-border-hairline bg-canvas/50 text-charcoal hover:border-charcoal hover:bg-surface-subtle"
@@ -681,19 +699,16 @@ export function ProductDetailExperience({
                   </>
                 )}
 
-                {/* 4. Transcribed Measurements Readout (When catalogue table exists) */}
+                {/* 4. Transcribed Measurements Readout (Flattened hairline ledger — no nested boxes) */}
                 {readoutMetrics.length > 0 ? (
-                  <div className="space-y-2.5">
-                    <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                  <div key={activeDiameter ?? "readout"} className="space-y-2.5 unipro-panel-in">
+                    <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-ink-secondary">
                       Transcribed Values ({activeDiameter})
                     </p>
-                    <dl className="grid grid-cols-2 gap-2">
+                    <dl className="grid grid-cols-2 border-t border-b border-border-hairline divide-x divide-y divide-border-hairline bg-canvas/35">
                       {readoutMetrics.map((metric) => (
-                        <div
-                          key={metric.label}
-                          className="border border-border-hairline bg-canvas/60 px-3 py-2 rounded-[2px]"
-                        >
-                          <dt className="font-body text-[0.6875rem] text-ink-secondary">
+                        <div key={metric.label} className="px-3 py-2.5">
+                          <dt className="font-body text-[0.75rem] text-ink-secondary">
                             {metric.label}
                           </dt>
                           <dd className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -705,7 +720,7 @@ export function ProductDetailExperience({
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange-text">
+                    <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-orange-text">
                       Illustrative Model · No Catalogue Table
                     </p>
                     <p className="font-body text-[0.8125rem] leading-5 text-ink-secondary">
@@ -726,7 +741,7 @@ export function ProductDetailExperience({
                         >
                           Illustrative Length Preview
                         </label>
-                        <span className="font-body text-[0.6875rem] text-ink-secondary">
+                        <span className="font-body text-[0.75rem] text-ink-secondary">
                           Unconfirmed proportion
                         </span>
                       </div>
@@ -749,9 +764,12 @@ export function ProductDetailExperience({
                           <button
                             key={preset.label}
                             type="button"
-                            onClick={() => setLengthPreviewRatio(preset.ratio)}
+                            onClick={() => {
+                            playConfigLatch();
+                            setLengthPreviewRatio(preset.ratio);
+                          }}
                             className={cn(
-                              "inline-flex min-h-[36px] items-center px-3 rounded-[2px] border font-body text-[0.75rem] font-semibold transition-colors cursor-pointer",
+                              "inline-flex min-h-[38px] items-center px-3 rounded-[2px] border font-body text-[0.75rem] font-semibold unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer",
                               Math.abs(lengthPreviewRatio - preset.ratio) < 0.04
                                 ? "border-charcoal bg-surface-subtle text-charcoal"
                                 : "border-border-hairline bg-surface text-ink-secondary hover:border-charcoal hover:text-charcoal"
@@ -761,7 +779,7 @@ export function ProductDetailExperience({
                           </button>
                         ))}
                       </div>
-                      <p className="font-body text-[0.75rem] leading-4 text-ink-secondary">
+                      <p className="font-body text-[0.75rem] leading-5 text-ink-secondary">
                         {OVERALL_PLANT_ENVELOPE_NOTE}
                       </p>
                     </div>
@@ -775,6 +793,7 @@ export function ProductDetailExperience({
                   variant="primary"
                   size="md"
                   showArrow
+                  magnetic
                   className="w-full justify-center"
                 >
                   Request Quotation
@@ -795,12 +814,12 @@ export function ProductDetailExperience({
         className="scroll-mt-20"
       >
         <Container className="space-y-6">
-          <div className="space-y-2">
+          <ScrollReveal variant="headline" className="space-y-2">
             <Eyebrow>DIMENSIONAL &amp; VERIFICATION LEDGER</Eyebrow>
             <Heading as="h2" variant="h2">
               Specifications &amp; Catalogue Reference
             </Heading>
-          </div>
+          </ScrollReveal>
 
           {product.id === "hex-bolts" && (
             <div className="border border-border-strong bg-surface rounded-[2px] overflow-hidden">
@@ -859,7 +878,7 @@ export function ProductDetailExperience({
                             className={cn(
                               "sticky left-0 z-10 px-4 py-2.5 font-body text-[0.875rem] font-semibold text-charcoal tabular-nums",
                               isSelected
-                                ? "bg-orange-tint shadow-[inset_3px_0_0_#E87532]"
+                                ? "bg-orange-tint"
                                 : index % 2 === 0
                                   ? "bg-surface"
                                   : "bg-canvas"
@@ -961,7 +980,7 @@ export function ProductDetailExperience({
                             className={cn(
                               "sticky left-0 z-10 px-4 py-2.5 font-body text-[0.875rem] font-semibold text-charcoal tabular-nums",
                               isSelected
-                                ? "bg-orange-tint shadow-[inset_3px_0_0_#E87532]"
+                                ? "bg-orange-tint"
                                 : index % 2 === 0
                                   ? "bg-surface"
                                   : "bg-canvas"
@@ -1066,7 +1085,7 @@ export function ProductDetailExperience({
                             className={cn(
                               "sticky left-0 z-10 px-4 py-2.5 font-body text-[0.875rem] font-semibold text-charcoal tabular-nums",
                               isSelected
-                                ? "bg-orange-tint shadow-[inset_3px_0_0_#E87532]"
+                                ? "bg-orange-tint"
                                 : index % 2 === 0
                                   ? "bg-surface"
                                   : "bg-canvas"
@@ -1174,7 +1193,7 @@ export function ProductDetailExperience({
                             className={cn(
                               "sticky left-0 z-10 px-4 py-2.5 font-body text-[0.875rem] font-semibold text-charcoal tabular-nums",
                               isSelected
-                                ? "bg-orange-tint shadow-[inset_3px_0_0_#E87532]"
+                                ? "bg-orange-tint"
                                 : index % 2 === 0
                                   ? "bg-surface"
                                   : "bg-canvas"
@@ -1282,7 +1301,7 @@ export function ProductDetailExperience({
                             className={cn(
                               "sticky left-0 z-10 px-4 py-2.5 font-body text-[0.875rem] font-semibold text-charcoal tabular-nums",
                               isSelected
-                                ? "bg-orange-tint shadow-[inset_3px_0_0_#E87532]"
+                                ? "bg-orange-tint"
                                 : index % 2 === 0
                                   ? "bg-surface"
                                   : "bg-canvas"
@@ -1331,7 +1350,7 @@ export function ProductDetailExperience({
             <div className="border border-border-strong bg-surface p-6 rounded-[2px] space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div className="space-y-1">
-                  <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                  <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                     Catalogue Source
                   </p>
                   <p className="font-body text-[0.875rem] font-medium text-charcoal">
@@ -1340,7 +1359,7 @@ export function ProductDetailExperience({
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                  <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                     3D Model Scope
                   </p>
                   <p className="font-body text-[0.875rem] text-ink-secondary">
@@ -1348,7 +1367,7 @@ export function ProductDetailExperience({
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                  <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                     Overall Plant Envelope
                   </p>
                   <p className="font-body text-[0.875rem] text-ink-secondary">
@@ -1382,7 +1401,7 @@ export function ProductDetailExperience({
                 Request a Quotation for {product.name}
                 {activeDiameter ? ` (${activeDiameter})` : ""}
               </Heading>
-              <Text variant="body-sm" tone="secondary">
+              <Text variant="body-sm" tone="secondary" className="max-w-[54ch]">
                 Your selected product
                 {activeDiameter
                   ? ` and nominal diameter (${activeDiameter})`
@@ -1398,10 +1417,16 @@ export function ProductDetailExperience({
                 variant="primary"
                 size="lg"
                 showArrow
+                magnetic
               >
                 Request Quotation
               </ButtonLink>
-              <ButtonLink href="/products" variant="outline" size="lg">
+              <ButtonLink
+                href="/products"
+                transitionTypes={["nav-back"]}
+                variant="outline"
+                size="lg"
+              >
                 All Products
               </ButtonLink>
             </div>
@@ -1412,11 +1437,12 @@ export function ProductDetailExperience({
               <Eyebrow>EXPLORE ALL PHASE 1 CINEMATIC 3D FAMILIES</Eyebrow>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-1 font-body text-[0.8125rem] font-semibold text-charcoal hover:text-orange-text"
+                transitionTypes={["nav-back"]}
+                className="group inline-flex items-center gap-1 font-body text-[0.8125rem] font-semibold text-charcoal hover:text-orange-text"
               >
                 <span>Browse Full Catalogue</span>
                 <ArrowRight
-                  className="h-3.5 w-3.5"
+                  className="h-3.5 w-3.5 unipro-arrow-shift"
                   strokeWidth={1.7}
                   aria-hidden="true"
                 />
@@ -1427,9 +1453,10 @@ export function ProductDetailExperience({
                 <Link
                   key={item.id}
                   href={item.route}
-                  className="group flex flex-col justify-between gap-1.5 border border-border-hairline bg-surface px-3 py-3 rounded-[2px] transition-colors hover:border-charcoal hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
+                  transitionTypes={["nav-forward"]}
+                  className="group flex flex-col justify-between gap-1.5 border border-border-hairline bg-surface px-3 py-3 rounded-[2px] unipro-press transition-[background-color,border-color,transform] duration-150 hover:border-charcoal hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
                 >
-                  <span className="font-body text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                  <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-ink-muted">
                     {item.productFamily}
                   </span>
                   <span className="font-heading text-[0.8125rem] font-semibold text-charcoal group-hover:text-orange-text">

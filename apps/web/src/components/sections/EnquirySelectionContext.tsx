@@ -27,7 +27,7 @@ export function EnquirySelectionContext() {
   return (
     <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-orange/45 bg-surface px-5 py-4 rounded-[2px]">
       <div className="space-y-0.5">
-        <p className="inline-flex items-center gap-1.5 font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange-text">
+        <p className="inline-flex items-center gap-1.5 font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-orange-text">
           <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden="true" />
           Selected Quotation Context Preserved
         </p>

@@ -68,22 +68,22 @@ export function HeroBlueprintVisual() {
 
   return (
     <figure className="w-full border border-border-strong bg-surface rounded-[2px] overflow-hidden shadow-[0_12px_32px_-20px_rgba(36,37,34,0.22)]">
-      <div className="flex items-center justify-between border-b border-border-hairline bg-canvas px-4 py-2.5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase text-ink-secondary">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline bg-canvas px-4 py-2.5 text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-ink-secondary">
         <span className="inline-flex items-center gap-2">
           <span
-            className="h-2 w-2 bg-orange inline-block"
+            className="h-2 w-2 bg-orange inline-block shrink-0"
             aria-hidden="true"
           />
-          Interactive Blueprint Reference
+          <span>Interactive Blueprint</span>
         </span>
-        <span className="tabular-nums">DWG: UF-HEX-01</span>
+        <span className="tabular-nums whitespace-nowrap shrink-0">DWG: UF-HEX-01</span>
       </div>
 
       {/* Interactive Callout Selector Strip */}
       <div
         role="group"
         aria-label="Inspect symbolic CAD dimension callout"
-        className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline bg-surface px-4 py-2"
+        className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline bg-surface px-4 py-2.5"
       >
         <div className="flex flex-wrap items-center gap-1.5">
           {(["s", "k", "P", "d", "L"] as const).map((dim) => {
@@ -96,7 +96,7 @@ export function HeroBlueprintVisual() {
                 onClick={() => selectDim(dim)}
                 onMouseEnter={() => setActiveDim(dim)}
                 className={cn(
-                  "inline-flex h-7 min-w-[30px] items-center justify-center rounded-[2px] border px-2 font-body text-[0.75rem] font-semibold transition-all duration-150 cursor-pointer",
+                  "inline-flex h-8 min-w-[34px] items-center justify-center rounded-[2px] border px-2.5 font-body text-[0.75rem] font-semibold unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer",
                   isSelected
                     ? "border-charcoal bg-charcoal text-ink-on-dark"
                     : "border-border-hairline bg-canvas/70 text-charcoal hover:border-charcoal"
@@ -107,7 +107,10 @@ export function HeroBlueprintVisual() {
             );
           })}
         </div>
-        <div className="font-body text-[0.75rem] text-charcoal tabular-nums">
+        <div
+          key={activeDim}
+          className="font-body text-[0.75rem] text-charcoal tabular-nums unipro-panel-in"
+        >
           <span className="font-semibold text-orange-text">
             {activeInfo.title}:
           </span>{" "}

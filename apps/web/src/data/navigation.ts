@@ -83,12 +83,12 @@ export const PRIMARY_NAV_LINKS: readonly TopNavItem[] = [
   {
     id: "capabilities",
     label: "Capabilities",
-    href: "/#capabilities",
+    href: "/capabilities",
     hasDropdown: "capabilities",
   },
-  { id: "industries", label: "Industries", href: "/#industries" },
-  { id: "about", label: "About", href: "/#about" },
-  { id: "contact", label: "Contact", href: "/#enquiry" },
+  { id: "industries", label: "Industries", href: "/industries" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
 
 export interface SearchableEntry {

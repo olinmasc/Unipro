@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
-import { Html, Line } from "@react-three/drei";
+import { useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import { Line } from "@react-three/drei";
 import { type ViewerThemeMode } from "../animation/animation-types";
 import { type Vec3Tuple } from "../core/viewer-types";
 
@@ -29,8 +31,9 @@ export interface AnnotationCalloutBadgeProps {
 }
 
 /**
- * Shared Unipro engineering-drawing callout badge rendered inside a 3D viewport.
- * Pointer events are disabled so labels never block orbit/touch gestures.
+ * Projected 3D engineering-drawing callout badge rendered into the Canvas host
+ * without creating nested React roots (avoids React 19 synchronous unmount race).
+ * Uses GPU translate3d positioning updated directly inside useFrame.
  */
 export function AnnotationCalloutBadge({
   position,
@@ -41,48 +44,128 @@ export function AnnotationCalloutBadge({
   accent = false,
   theme = "studio-light",
 }: AnnotationCalloutBadgeProps) {
-  const isDark = theme === "cinematic-dark";
+  const anchorRef = useRef<THREE.Group | null>(null);
+  const badgeElRef = useRef<HTMLDivElement | null>(null);
+  const worldVecRef = useRef(new THREE.Vector3());
+  const lastCoordsRef = useRef<{ x: number; y: number; visible: boolean }>({
+    x: -9999,
+    y: -9999,
+    visible: false,
+  });
 
-  const containerClass = isDark
-    ? accent
-      ? "inline-flex items-center gap-1.5 border border-[#E87532] bg-[#161716]/95 px-2 py-0.5 rounded-[2px] whitespace-nowrap select-none shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
-      : "inline-flex items-center gap-1.5 border border-[#575953] bg-[#161716]/95 px-2 py-0.5 rounded-[2px] whitespace-nowrap select-none shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
-    : accent
-      ? "inline-flex items-center gap-1.5 border border-[#E87532] bg-[#FFFFFF]/98 px-2 py-0.5 rounded-[2px] whitespace-nowrap select-none shadow-[0_2px_6px_rgba(36,37,34,0.08)]"
-      : "inline-flex items-center gap-1.5 border border-[#242522] bg-[#FFFFFF]/98 px-2 py-0.5 rounded-[2px] whitespace-nowrap select-none shadow-[0_2px_6px_rgba(36,37,34,0.08)]";
+  const gl = useThree((state) => state.gl);
+  const camera = useThree((state) => state.camera);
+  const size = useThree((state) => state.size);
+  const invalidate = useThree((state) => state.invalidate);
 
-  const symbolClass = isDark
-    ? accent
-      ? "font-body text-[0.625rem] sm:text-[0.6875rem] font-bold text-[#F08C4E]"
-      : "font-body text-[0.625rem] sm:text-[0.6875rem] font-bold text-[#F5F3EE]"
-    : accent
-      ? "font-body text-[0.625rem] sm:text-[0.6875rem] font-bold text-[#B84E12]"
-      : "font-body text-[0.625rem] sm:text-[0.6875rem] font-bold text-[#242522]";
+  useEffect(() => {
+    const host = gl.domElement.parentElement;
+    if (!host) return;
 
-  const valueClass = isDark
-    ? "font-body text-[0.625rem] sm:text-[0.6875rem] font-semibold text-[#F5F3EE] tabular-nums"
-    : "font-body text-[0.625rem] sm:text-[0.6875rem] font-semibold text-[#242522] tabular-nums";
+    const isDark = theme === "cinematic-dark";
+    const wrapper = document.createElement("div");
+    wrapper.setAttribute("aria-hidden", "true");
+    wrapper.style.position = "absolute";
+    wrapper.style.top = "0";
+    wrapper.style.left = "0";
+    wrapper.style.pointerEvents = "none";
+    wrapper.style.zIndex = "10";
+    wrapper.style.opacity = "0";
+    wrapper.style.willChange = "transform";
 
-  const descriptorClass = isDark
-    ? "font-body text-[0.5625rem] sm:text-[0.625rem] font-medium text-[#A8AAA5]"
-    : "font-body text-[0.5625rem] sm:text-[0.625rem] font-medium text-[#575953]";
+    const pill = document.createElement("div");
+    pill.className = isDark
+      ? accent
+        ? "inline-flex items-center gap-1.5 border border-[#E87532] bg-[#161716]/95 px-2.5 py-0.5 rounded-[2px] whitespace-nowrap select-none shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+        : "inline-flex items-center gap-1.5 border border-[#575953] bg-[#161716]/95 px-2.5 py-0.5 rounded-[2px] whitespace-nowrap select-none shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+      : accent
+        ? "inline-flex items-center gap-1.5 border border-[#E87532] bg-[#FFFFFF]/98 px-2.5 py-0.5 rounded-[2px] whitespace-nowrap select-none shadow-[0_2px_6px_rgba(36,37,34,0.08)]"
+        : "inline-flex items-center gap-1.5 border border-[#242522] bg-[#FFFFFF]/98 px-2.5 py-0.5 rounded-[2px] whitespace-nowrap select-none shadow-[0_2px_6px_rgba(36,37,34,0.08)]";
 
-  return (
-    <Html
-      position={position}
-      center
-      zIndexRange={[10, 0]}
-      style={{ pointerEvents: "none" }}
-    >
-      <div className={containerClass}>
-        <span className={symbolClass}>{symbol}</span>
-        <span className={valueClass}>
-          {unit ? `${valueText} ${unit}` : valueText}
-        </span>
-        <span className={descriptorClass}>· {descriptor}</span>
-      </div>
-    </Html>
-  );
+    const symbolSpan = document.createElement("span");
+    symbolSpan.className = isDark
+      ? accent
+        ? "font-body text-[0.75rem] font-bold text-[#F49357]"
+        : "font-body text-[0.75rem] font-bold text-[#F5F3EE]"
+      : accent
+        ? "font-body text-[0.75rem] font-bold text-[#B84E12]"
+        : "font-body text-[0.75rem] font-bold text-[#242522]";
+    symbolSpan.textContent = symbol;
+
+    const valueSpan = document.createElement("span");
+    valueSpan.className = isDark
+      ? "font-body text-[0.75rem] font-semibold text-[#F5F3EE] tabular-nums"
+      : "font-body text-[0.75rem] font-semibold text-[#242522] tabular-nums";
+    valueSpan.textContent = unit ? `${valueText} ${unit}` : valueText;
+
+    const descSpan = document.createElement("span");
+    descSpan.className = isDark
+      ? "font-body text-[0.75rem] font-medium text-[#A8AAA5]"
+      : "font-body text-[0.75rem] font-medium text-[#575953]";
+    descSpan.textContent = `· ${descriptor}`;
+
+    pill.appendChild(symbolSpan);
+    pill.appendChild(valueSpan);
+    pill.appendChild(descSpan);
+    wrapper.appendChild(pill);
+    host.appendChild(wrapper);
+
+    badgeElRef.current = wrapper;
+    lastCoordsRef.current = { x: -9999, y: -9999, visible: false };
+    invalidate();
+
+    return () => {
+      badgeElRef.current = null;
+      wrapper.remove();
+    };
+  }, [gl, theme, accent, symbol, valueText, unit, descriptor, invalidate]);
+
+  useFrame(() => {
+    const anchor = anchorRef.current;
+    const el = badgeElRef.current;
+    if (!anchor || !el || size.width <= 0 || size.height <= 0) return;
+
+    anchor.updateWorldMatrix(true, false);
+    const v = worldVecRef.current;
+    anchor.getWorldPosition(v);
+    v.project(camera);
+
+    const rawX = (v.x * 0.5 + 0.5) * size.width;
+    const rawY = (-v.y * 0.5 + 0.5) * size.height;
+
+    const isNearViewport =
+      v.z >= -1 &&
+      v.z <= 1 &&
+      rawX >= -140 &&
+      rawX <= size.width + 140 &&
+      rawY >= -80 &&
+      rawY <= size.height + 80;
+
+    const pillEl = el.firstElementChild as HTMLElement | null;
+    const halfW = pillEl ? pillEl.offsetWidth / 2 + 10 : 76;
+    const minX = Math.min(size.width / 2, halfW);
+    const maxX = Math.max(size.width / 2, size.width - halfW);
+    const x = Math.max(minX, Math.min(maxX, rawX));
+    const y = Math.max(22, Math.min(size.height - 56, rawY));
+    const isVisible = isNearViewport;
+
+    const prev = lastCoordsRef.current;
+    if (isVisible !== prev.visible) {
+      el.style.opacity = isVisible ? "1" : "0";
+      prev.visible = isVisible;
+    }
+
+    if (
+      isVisible &&
+      (Math.abs(x - prev.x) > 0.25 || Math.abs(y - prev.y) > 0.25)
+    ) {
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      prev.x = x;
+      prev.y = y;
+    }
+  });
+
+  return <group ref={anchorRef} position={position} />;
 }
 
 export interface DimensionAnnotationsProps {

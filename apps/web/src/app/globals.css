@@ -21,6 +21,7 @@
   --color-text-on-dark: #F5F3EE;
   --color-accent-hover: #D46322;
   --color-accent-text-accessible: #B84E12;
+  --color-accent-text-on-dark: #F49357;
   --color-accent-tint: #FDF2EB;
 
   /* Semantic Status Tokens */
@@ -42,9 +43,22 @@
   --shadow-overlay: 0 8px 24px rgba(36, 37, 34, 0.08);
   --shadow-modal: 0 16px 40px rgba(36, 37, 34, 0.14);
 
-  /* Motion Curves */
-  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  /* Unified Motion Curves (Emil Kowalski / STANDARDS.md + DESIGN_SYSTEM.md) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-ui: var(--ease-out);
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Calibrated Motion Durations */
+  --duration-press: 140ms;
+  --duration-fast: 160ms;
+  --duration-ui: 220ms;
+  --duration-modal: 280ms;
+  --duration-drawer: 400ms;
+  --duration-reveal: 400ms;
+  --duration-exit: 140ms;
+  --duration-enter: 200ms;
 }
 
 @theme inline {
@@ -59,6 +73,7 @@
   --color-orange: var(--color-accent-primary);
   --color-orange-hover: var(--color-accent-hover);
   --color-orange-text: var(--color-accent-text-accessible);
+  --color-orange-on-dark: var(--color-accent-text-on-dark);
   --color-orange-tint: var(--color-accent-tint);
   --color-steel: var(--color-secondary-grey);
   --color-surface: var(--color-surface-white);
@@ -118,12 +133,32 @@
   h6 {
     font-family: var(--font-heading);
     color: inherit;
+    text-wrap: balance;
   }
 
-  /* Universal accessible keyboard focus indicator */
+  p,
+  dd,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Universal accessible keyboard focus indicator (WCAG >= 5.1:1 on light canvas, >= 6.1:1 on dark) */
   :focus-visible {
-    outline: 2px solid var(--color-accent-primary);
+    outline: 2px solid var(--color-accent-text-accessible);
     outline-offset: 2px;
+  }
+
+  .focus-visible\:outline-orange:focus-visible {
+    outline-color: var(--color-accent-text-accessible);
+  }
+
+  footer :focus-visible,
+  #anatomy-story :focus-visible,
+  #capabilities :focus-visible,
+  #cinematic-showcase [class*="bg-[#1"] :focus-visible,
+  [class*="bg-[#0"] :focus-visible,
+  .bg-charcoal :focus-visible {
+    outline-color: var(--color-accent-text-on-dark);
   }
 }
 
@@ -131,6 +166,81 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+/* --------------------------------------------------------------------------
+ * Step 3 Motion Primitives (GPU-only transform/opacity/clip-path + gating)
+ * -------------------------------------------------------------------------- */
+
+.unipro-press {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.unipro-press:active {
+  transform: scale(0.97);
+}
+
+/* Magnetic CTAs drive transform directly via rAF lerp; transition non-transform paint only */
+.unipro-magnetic {
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .unipro-hover-lift {
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease,
+      color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease;
+  }
+
+  .unipro-hover-lift:hover {
+    transform: translateY(-1px);
+  }
+
+  .unipro-hover-lift:active {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  .unipro-card-surface {
+    transition:
+      transform var(--duration-ui) var(--ease-out),
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-ui) var(--ease-out);
+  }
+
+  .group:hover .unipro-card-surface {
+    transform: translateY(-2px);
+    border-color: var(--color-text-primary);
+    box-shadow: 0 10px 28px -14px rgba(36, 37, 34, 0.24);
+  }
+
+  .unipro-schematic-zoom {
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .group:hover .unipro-schematic-zoom {
+    transform: scale(1.03);
+  }
+
+  .unipro-arrow-shift {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .group:hover .unipro-arrow-shift {
+    transform: translateX(3px);
+  }
+}
+
+/* Initial Hero Entrance (GPU transform + opacity, settled under ~650ms) */
 @keyframes unipro-enter {
   from {
     opacity: 0;
@@ -143,34 +253,378 @@
 }
 
 [data-enter] {
-  animation: unipro-enter 480ms var(--ease-reveal) both;
+  animation: unipro-enter 440ms var(--ease-out) both;
 }
 
-@keyframes unipro-panel-in {
+@keyframes unipro-headline-mask {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(14px);
+    clip-path: inset(0 0 100% 0);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+[data-headline-enter] {
+  animation: unipro-headline-mask var(--duration-reveal) var(--ease-out) both;
+}
+
+/* Scroll Reveal Stages (Progressively staged only below initial viewport) */
+.unipro-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+}
+
+.unipro-reveal[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.unipro-headline-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+}
+
+.unipro-headline-reveal[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Staggered Grid Children (non-blocking pointer interaction) */
+.unipro-stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 280ms var(--ease-out);
+}
+
+[data-stagger-state="hidden"] .unipro-stagger-item {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Origin-Aware Mega Menu & Modal/Drawer Transitions */
+.unipro-dropdown-panel {
+  transform-origin: top center;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scaleY(1);
+  transition:
+    opacity var(--duration-ui) var(--ease-out),
+    transform var(--duration-ui) var(--ease-out),
+    visibility 0ms linear 0ms;
+}
+
+.unipro-dropdown-panel[data-state="closed"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scaleY(0.97);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-exit) var(--ease-out),
+    transform var(--duration-exit) var(--ease-out),
+    visibility 0ms linear var(--duration-exit);
+}
+
+.unipro-overlay-host {
+  visibility: visible;
+  transition: visibility 0ms linear 0ms;
+}
+
+.unipro-overlay-host[data-state="closed"] {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0ms linear var(--overlay-exit-duration, var(--duration-modal));
+}
+
+.unipro-overlay-host[data-instant="true"] {
+  transition-delay: 0ms;
+}
+
+.unipro-drawer-backdrop {
+  opacity: 1;
+  transition: opacity var(--duration-ui) var(--ease-out);
+}
+
+.unipro-drawer-backdrop[data-state="closed"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-exit) var(--ease-out);
+}
+
+.unipro-drawer-sheet {
+  transform: translateX(0);
+  transition: transform var(--duration-drawer) var(--ease-drawer);
+}
+
+.unipro-drawer-sheet[data-state="closed"] {
+  transform: translateX(100%);
+  transition-duration: 280ms;
+}
+
+.unipro-modal-dialog {
+  transform-origin: center;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--duration-modal) var(--ease-out),
+    transform var(--duration-modal) var(--ease-out);
+}
+
+.unipro-modal-dialog[data-state="closed"] {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--duration-exit) var(--ease-out),
+    transform var(--duration-exit) var(--ease-out);
+}
+
+.unipro-modal-dialog[data-instant="true"] {
+  transition-duration: 0ms !important;
+}
+
+/* Crossfade blur mask for content panel switches */
+@keyframes unipro-panel-blur-in {
+  from {
+    opacity: 0.72;
+    filter: blur(2px);
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
     transform: translateY(0);
   }
 }
 
 .unipro-panel-in {
-  animation: unipro-panel-in 260ms var(--ease-reveal) both;
+  animation: unipro-panel-blur-in 210ms var(--ease-out) both;
 }
+
+/* --------------------------------------------------------------------------
+ * React 19.3 + Next.js View Transitions (anchored header + directional slide)
+ * -------------------------------------------------------------------------- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: unipro-vt-via-blur;
+}
+
+@keyframes unipro-vt-via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+::view-transition-old(.nav-forward) {
+  --unipro-vt-offset: -36px;
+  animation:
+    var(--duration-exit) var(--ease-out) both unipro-vt-fade reverse,
+    280ms var(--ease-in-out) both unipro-vt-slide reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --unipro-vt-offset: 36px;
+  animation:
+    var(--duration-enter) var(--ease-out) 70ms both unipro-vt-fade,
+    280ms var(--ease-in-out) both unipro-vt-slide;
+}
+
+::view-transition-old(.nav-back) {
+  --unipro-vt-offset: 36px;
+  animation:
+    var(--duration-exit) var(--ease-out) both unipro-vt-fade reverse,
+    280ms var(--ease-in-out) both unipro-vt-slide reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --unipro-vt-offset: -36px;
+  animation:
+    var(--duration-enter) var(--ease-out) 70ms both unipro-vt-fade,
+    280ms var(--ease-in-out) both unipro-vt-slide;
+}
+
+@keyframes unipro-vt-fade {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes unipro-vt-slide {
+  from {
+    translate: var(--unipro-vt-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Intentional Reduced Motion (Drops movement; preserves opacity & color cues)
+ * -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  [data-enter],
+  [data-headline-enter],
+  .unipro-panel-in {
+    animation-name: unipro-fade-only !important;
+    animation-duration: 180ms !important;
+    animation-delay: 0ms !important;
+    animation-timing-function: ease !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+
+  .unipro-reveal,
+  .unipro-headline-reveal,
+  .unipro-stagger-item {
+    transform: none !important;
+    clip-path: none !important;
+    transition: opacity 180ms ease !important;
+    transition-delay: 0ms !important;
+  }
+
+  .unipro-dropdown-panel,
+  .unipro-drawer-sheet,
+  .unipro-modal-dialog {
+    transform: none !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  .unipro-press:active,
+  .unipro-hover-lift:hover,
+  .unipro-hover-lift:active,
+  .group:hover .unipro-card-surface,
+  .group:hover .unipro-schematic-zoom,
+  .group:hover .unipro-arrow-shift {
+    transform: none !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 150ms !important;
+    animation-delay: 0ms !important;
+    translate: 0 !important;
+    filter: none !important;
+  }
+}
+
+@keyframes unipro-fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================================================
+   Phase 2: Lenis Smooth Scroll, Inertial Cards & Unipro Assist Surface
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.unipro-inertial-card {
+  transform: perspective(1000px) rotateX(var(--card-rx, 0deg))
+    rotateY(var(--card-ry, 0deg))
+    translate3d(var(--card-tx, 0px), var(--card-ty, 0px), 0);
+  transition:
+    transform 260ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+  transform-style: flat;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .unipro-card-surface.unipro-inertial-card:hover {
+    transform: perspective(1000px) rotateX(var(--card-rx, 0deg))
+      rotateY(var(--card-ry, 0deg))
+      translate3d(var(--card-tx, 0px), calc(var(--card-ty, 0px) - 2px), 0);
+    will-change: transform;
+  }
+}
+
+.unipro-assist-drawer {
+  transition:
+    transform var(--duration-drawer) var(--ease-drawer),
+    opacity 180ms var(--ease-out),
+    visibility 0s linear var(--duration-drawer);
+}
+
+.unipro-assist-drawer[data-state="open"] {
+  transition:
+    transform var(--duration-drawer) var(--ease-drawer),
+    opacity 180ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unipro-inertial-card {
+    transform: none !important;
+    transition: border-color 160ms var(--ease-out) !important;
+  }
+
+  .unipro-assist-drawer,
+  .unipro-assist-drawer[data-state="open"] {
     transition-duration: 0.01ms !important;
   }
 }

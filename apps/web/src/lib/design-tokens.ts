@@ -24,6 +24,7 @@ export const EXTENDED_COLOURS = {
   textOnDark: "#F5F3EE",
   accentHover: "#D46322",
   accentTextAccessible: "#B84E12",
+  accentTextOnDark: "#F49357",
   accentTint: "#FDF2EB",
 } as const;
 

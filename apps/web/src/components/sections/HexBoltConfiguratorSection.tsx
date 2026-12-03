@@ -78,7 +78,7 @@ export function HexBoltConfiguratorSection({
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end gap-1.5">
-            <span className="inline-flex items-center gap-2 border border-border-strong bg-surface px-2.5 py-1 font-body text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-charcoal rounded-[2px]">
+            <span className="inline-flex items-center gap-2 border border-border-strong bg-surface px-2.5 py-1 font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-charcoal rounded-[2px]">
               <span
                 className="h-1.5 w-1.5 bg-orange shrink-0"
                 aria-hidden="true"
@@ -107,7 +107,7 @@ export function HexBoltConfiguratorSection({
             {/* Selected Specification Readout Strip (2x2 on narrow mobile, 4x1 on sm+) */}
             <div className="grid grid-cols-2 sm:grid-cols-4 border border-border-hairline bg-surface rounded-[2px] divide-border-hairline sm:divide-x">
               <div className="px-3 py-2.5 border-b border-r sm:border-b-0 sm:border-r-0 border-border-hairline">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Nominal (d)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -115,7 +115,7 @@ export function HexBoltConfiguratorSection({
                 </p>
               </div>
               <div className="px-3 py-2.5 border-b sm:border-b-0 border-border-hairline">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Pitch (P)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -123,7 +123,7 @@ export function HexBoltConfiguratorSection({
                 </p>
               </div>
               <div className="px-3 py-2.5 border-r sm:border-r-0 border-border-hairline">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Head (k)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -131,7 +131,7 @@ export function HexBoltConfiguratorSection({
                 </p>
               </div>
               <div className="px-3 py-2.5">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Flats (s)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -204,7 +204,7 @@ export function HexBoltConfiguratorSection({
                   >
                     Illustrative Length Preview
                   </label>
-                  <span className="border border-border-hairline bg-canvas px-2 py-0.5 font-body text-[0.6875rem] font-medium text-ink-secondary rounded-[2px]">
+                  <span className="border border-border-hairline bg-canvas px-2 py-0.5 font-body text-[0.75rem] font-medium text-ink-secondary rounded-[2px]">
                     Illustrative proportion · Not confirmed availability
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export function HexBoltConfiguratorSection({
                             >
                               <span>{row.diameter}</span>
                               {isSelected && (
-                                <span className="text-[0.6875rem] font-semibold text-orange-text">
+                                <span className="text-[0.75rem] font-semibold text-orange-text">
                                   Active
                                 </span>
                               )}

@@ -12,6 +12,7 @@ import {
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import { cn } from "@/lib/cn";
+import { setAmbientHum } from "@/lib/sound";
 import { type ViewerThemeMode } from "../animation/animation-types";
 import { type CameraConfig } from "./viewer-types";
 
@@ -119,7 +120,10 @@ export function ViewerCanvas({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hasEnteredViewport, setHasEnteredViewport] = useState(!lazyMount);
   const [webglAvailable] = useState<boolean>(() => detectWebGLSupport());
+  const [webglLost, setWebglLost] = useState(false);
   const [isMobilePointer] = useState<boolean>(() => detectCoarsePointer());
+
+  useEffect(() => () => setAmbientHum(false), []);
 
   useEffect(() => {
     if (!lazyMount || hasEnteredViewport) return;
@@ -155,7 +159,12 @@ export function ViewerCanvas({
         isDark ? "bg-[#0E0F10] text-[#F5F3EE]" : "bg-[#F7F6F2] text-charcoal"
       )}
     >
-      <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-orange/40 px-2.5 py-1 font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange">
+      <span
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-[2px] border border-orange/40 px-2.5 py-1 font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em]",
+          isDark ? "text-orange-on-dark" : "text-orange-text"
+        )}
+      >
         WebGL Unavailable
       </span>
       <p
@@ -177,6 +186,8 @@ export function ViewerCanvas({
       role="region"
       tabIndex={0}
       onKeyDown={onKeyDown}
+      onPointerEnter={() => setAmbientHum(true)}
+      onPointerLeave={() => setAmbientHum(false)}
       aria-label={ariaLabel}
       className={cn(
         "relative h-[320px] sm:h-[400px] lg:h-[480px] w-full touch-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-[-2px]",
@@ -200,13 +211,19 @@ export function ViewerCanvas({
             Initialising 3D inspection stage…
           </span>
         </div>
-      ) : !webglAvailable ? (
+      ) : !webglAvailable || webglLost ? (
         webglFallback
       ) : shouldRenderCanvas ? (
         <WebGLErrorBoundary fallback={webglFallback}>
           <Canvas
             frameloop={frameloop}
             dpr={isMobilePointer ? [1, 1.5] : [1, 2]}
+            onCreated={({ gl }) => {
+              gl.domElement.addEventListener("webglcontextlost", (event) => {
+                event.preventDefault();
+                setWebglLost(true);
+              });
+            }}
             camera={{
               fov: cameraConfig.fov,
               near: 0.1,

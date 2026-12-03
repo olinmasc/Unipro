@@ -48,7 +48,13 @@ export type TextVariant = "lead" | "body" | "body-sm" | "caption";
 export interface TextProps {
   as?: "p" | "span" | "div";
   variant?: TextVariant;
-  tone?: "primary" | "secondary" | "on-dark" | "accent";
+  tone?:
+    | "primary"
+    | "secondary"
+    | "on-dark"
+    | "secondary-on-dark"
+    | "accent"
+    | "accent-on-dark";
   measure?: boolean;
   children: ReactNode;
   className?: string;
@@ -66,7 +72,9 @@ const TEXT_TONES: Record<NonNullable<TextProps["tone"]>, string> = {
   primary: "text-charcoal",
   secondary: "text-ink-secondary",
   "on-dark": "text-ink-on-dark",
+  "secondary-on-dark": "text-[#C8C9C3]",
   accent: "text-orange-text",
+  "accent-on-dark": "text-orange-on-dark",
 };
 
 export function Text({
@@ -93,7 +101,7 @@ export function Text({
 
 export interface EyebrowProps {
   children: ReactNode;
-  tone?: "default" | "on-dark" | "accent";
+  tone?: "default" | "on-dark" | "accent" | "accent-on-dark";
   className?: string;
 }
 
@@ -110,12 +118,14 @@ export function Eyebrow({
       ? "text-steel"
       : tone === "accent"
         ? "text-orange-text"
-        : "text-ink-secondary";
+        : tone === "accent-on-dark"
+          ? "text-orange-on-dark"
+          : "text-ink-secondary";
 
   return (
     <p
       className={cn(
-        "font-body font-semibold uppercase text-[0.6875rem] leading-[1rem] md:text-[0.75rem] tracking-[0.08em]",
+        "font-body font-semibold uppercase text-[0.75rem] leading-[1rem] tracking-[0.08em]",
         toneClass,
         className
       )}

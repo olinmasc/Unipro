@@ -83,7 +83,7 @@ export function HexBoltCinematicSection({
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end gap-1.5">
-            <span className="inline-flex items-center gap-2 border border-border-strong bg-surface px-2.5 py-1 font-body text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-charcoal rounded-[2px]">
+            <span className="inline-flex items-center gap-2 border border-border-strong bg-surface px-2.5 py-1 font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-charcoal rounded-[2px]">
               <span
                 className="h-1.5 w-1.5 bg-orange shrink-0"
                 aria-hidden="true"
@@ -129,11 +129,11 @@ export function HexBoltCinematicSection({
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary tabular-nums">
+                      <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary tabular-nums">
                         0{index + 1} / ZONE
                       </span>
                       {isFocused && (
-                        <span className="font-body text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-orange-text">
+                        <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-orange-text">
                           Focused
                         </span>
                       )}
@@ -205,12 +205,12 @@ export function HexBoltCinematicSection({
 
               {/* Verified Dimensions Readout */}
               <div className="space-y-2.5">
-                <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                   Transcribed Catalogue Values ({selectedDiameter})
                 </p>
                 <dl className="grid grid-cols-2 gap-2">
                   <div className="border border-border-hairline bg-canvas/60 px-3 py-2 rounded-[2px]">
-                    <dt className="font-body text-[0.6875rem] text-ink-secondary">
+                    <dt className="font-body text-[0.75rem] text-ink-secondary">
                       Nominal (d)
                     </dt>
                     <dd className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -218,7 +218,7 @@ export function HexBoltCinematicSection({
                     </dd>
                   </div>
                   <div className="border border-border-hairline bg-canvas/60 px-3 py-2 rounded-[2px]">
-                    <dt className="font-body text-[0.6875rem] text-ink-secondary">
+                    <dt className="font-body text-[0.75rem] text-ink-secondary">
                       Pitch (P)
                     </dt>
                     <dd className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -226,7 +226,7 @@ export function HexBoltCinematicSection({
                     </dd>
                   </div>
                   <div className="border border-border-hairline bg-canvas/60 px-3 py-2 rounded-[2px]">
-                    <dt className="font-body text-[0.6875rem] text-ink-secondary">
+                    <dt className="font-body text-[0.75rem] text-ink-secondary">
                       Head Height (k)
                     </dt>
                     <dd className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -234,7 +234,7 @@ export function HexBoltCinematicSection({
                     </dd>
                   </div>
                   <div className="border border-border-hairline bg-canvas/60 px-3 py-2 rounded-[2px]">
-                    <dt className="font-body text-[0.6875rem] text-ink-secondary">
+                    <dt className="font-body text-[0.75rem] text-ink-secondary">
                       Across Flats (s)
                     </dt>
                     <dd className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -255,7 +255,7 @@ export function HexBoltCinematicSection({
                   >
                     Illustrative Length Preview
                   </label>
-                  <span className="font-body text-[0.6875rem] text-ink-secondary">
+                  <span className="font-body text-[0.75rem] text-ink-secondary">
                     Unconfirmed proportion
                   </span>
                 </div>
@@ -279,7 +279,7 @@ export function HexBoltCinematicSection({
 
             {/* Source Verification & CTA Card */}
             <div className="border border-border-hairline bg-surface p-5 rounded-[2px] space-y-3">
-              <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+              <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                 {HEX_BOLT_DATASET_TITLE}
               </p>
               <p className="font-body text-[0.75rem] leading-5 text-ink-secondary">

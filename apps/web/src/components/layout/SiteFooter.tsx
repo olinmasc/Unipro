@@ -28,7 +28,8 @@ export function SiteFooter() {
 
           <Link
             href="/products"
-            className="inline-flex min-h-[42px] w-fit items-center rounded-[2px] border border-[#575953] px-4 font-body text-[0.8125rem] font-semibold text-[#F5F3EE] transition-colors hover:border-orange hover:text-orange"
+            transitionTypes={["nav-forward"]}
+            className="inline-flex min-h-[42px] w-fit items-center rounded-[2px] border border-[#575953] px-4 font-body text-[0.8125rem] font-semibold text-[#F5F3EE] unipro-press transition-[border-color,color,transform] duration-150 hover:border-orange hover:text-orange-on-dark"
           >
             Explore All 8 Products in 3D →
           </Link>
@@ -37,15 +38,16 @@ export function SiteFooter() {
         {/* 4-Column Directory */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3">
-            <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange">
+            <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-orange-on-dark">
               Core Products (Phase 1)
             </p>
-            <ul className="grid grid-cols-1 gap-1.5 font-body text-[0.8125rem] text-[#D8D7D2]">
+            <ul className="grid grid-cols-1 gap-0.5 md:gap-1.5 font-body text-[0.8125rem] text-[#D8D7D2]">
               {PHASE_ONE_PRODUCT_FAMILIES.map((family) => (
                 <li key={family.id}>
                   <Link
                     href={family.route}
-                    className="transition-colors hover:text-[#FFFFFF]"
+                    transitionTypes={["nav-forward"]}
+                    className="inline-flex min-h-[44px] md:min-h-0 items-center transition-colors duration-150 hover:text-[#FFFFFF]"
                   >
                     {family.name}
                   </Link>
@@ -55,63 +57,67 @@ export function SiteFooter() {
           </div>
 
           <div className="space-y-3">
-            <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange">
+            <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-orange-on-dark">
               Engineering &amp; Capabilities
             </p>
-            <ul className="space-y-2 font-body text-[0.8125rem] text-[#D8D7D2]">
+            <ul className="space-y-0.5 md:space-y-2 font-body text-[0.8125rem] text-[#D8D7D2]">
               <li>
-                <Link href="/#cinematic-showcase" className="hover:text-[#FFFFFF]">
+                <Link href="/#cinematic-showcase" className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-[#FFFFFF]">
                   Interactive 3D Product Showcase
                 </Link>
               </li>
               <li>
-                <Link href="/#capabilities" className="hover:text-[#FFFFFF]">
+                <Link href="/capabilities" className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-[#FFFFFF]">
                   Cold Forging &amp; Thread Rolling (M3–M16)
                 </Link>
               </li>
               <li>
-                <Link href="/#materials" className="hover:text-[#FFFFFF]">
-                  Materials, Heat Treatments &amp; Finishes
+                <Link href="/products#spec-comparator" className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-[#FFFFFF]">
+                  Side-by-Side Spec Comparator
                 </Link>
               </li>
               <li>
-                <Link href="/#quality" className="hover:text-[#FFFFFF]">
-                  Tool Room, Carbide Dies &amp; QC
-                </Link>
+                <a
+                  href="/downloads/unipro-fasteners-catalogue.pdf"
+                  download="Unipro-Fasteners-Catalogue.pdf"
+                  className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-[#FFFFFF]"
+                >
+                  Download Catalogue PDF
+                </a>
               </li>
             </ul>
           </div>
 
           <div className="space-y-3">
-            <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange">
+            <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-orange-on-dark">
               Company
             </p>
-            <ul className="space-y-2 font-body text-[0.8125rem] text-[#D8D7D2]">
+            <ul className="space-y-0.5 md:space-y-2 font-body text-[0.8125rem] text-[#D8D7D2]">
               <li>
-                <Link href="/products" className="hover:text-[#FFFFFF]">
+                <Link href="/products" transitionTypes={["nav-forward"]} className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-[#FFFFFF]">
                   Full Product Catalogue
                 </Link>
               </li>
               <li>
-                <Link href="/#industries" className="hover:text-[#FFFFFF]">
+                <Link href="/industries" className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-[#FFFFFF]">
                   Industries Served (15 Sectors)
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="hover:text-[#FFFFFF]">
+                <Link href="/about" className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-[#FFFFFF]">
                   About Unipro (Formerly AVS Fasteners)
                 </Link>
               </li>
               <li>
-                <Link href="/#enquiry" className="hover:text-[#FFFFFF]">
-                  Request a Quotation
+                <Link href="/contact" className="inline-flex min-h-[44px] md:min-h-0 items-center hover:text-[#FFFFFF]">
+                  Contact &amp; Request a Quotation
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="space-y-3">
-            <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange">
+            <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-orange-on-dark">
               Head Office &amp; Plant
             </p>
             <div className="space-y-2 font-body text-[0.8125rem] leading-5 text-[#C8C9C3]">
@@ -125,12 +131,12 @@ export function SiteFooter() {
               <p>
                 <a
                   href="mailto:ufplalways@gmail.com"
-                  className="underline underline-offset-4 hover:text-[#FFFFFF]"
+                  className="inline-flex min-h-[44px] md:min-h-0 items-center underline underline-offset-4 hover:text-[#FFFFFF]"
                 >
                   ufplalways@gmail.com
                 </a>
               </p>
-              <p className="text-[0.75rem] text-[#8E908A]">
+              <p className="text-[0.75rem] text-[#A8AAA5]">
                 Catalogue-sourced details · Subject to pre-launch confirmation
               </p>
             </div>

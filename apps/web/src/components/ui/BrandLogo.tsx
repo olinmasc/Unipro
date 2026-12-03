@@ -50,7 +50,7 @@ export function BrandLogo({
           </span>
           <span
             className={cn(
-              "font-body font-medium text-[0.6875rem] tracking-[0.06em] uppercase mt-0.5",
+              "font-body font-medium text-[0.75rem] tracking-[0.06em] uppercase mt-0.5",
               surface === "dark-badge" ? "text-steel" : "text-ink-secondary"
             )}
           >

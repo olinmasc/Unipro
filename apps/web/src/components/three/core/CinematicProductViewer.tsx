@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { cn } from "@/lib/cn";
+import { playConfigLatch, playMechanicalClick } from "@/lib/sound";
 import { evaluateCinematicTimeline } from "../animation/animation-math";
 import {
   type CinematicRuntimeProps,
@@ -38,6 +39,7 @@ import {
   type CameraPreset,
   type ProductConfiguration,
 } from "./viewer-types";
+import { CursorReactiveGroup } from "./CursorReactiveGroup";
 import { ViewerCanvas, useViewerReducedMotion } from "./ViewerCanvas";
 import { ViewerLighting } from "./ViewerLighting";
 
@@ -167,6 +169,7 @@ export interface CinematicViewerHandle {
   startPlayback: () => void;
   explode: () => void;
   assemble: () => void;
+  focusPart: (partId: string | null) => void;
 }
 
 export interface CinematicProductViewerProps {
@@ -264,6 +267,7 @@ export function CinematicProductViewer({
 
   const handleToggleAnnotations = useCallback(() => {
     if (!supportsAnnotations) return;
+    playMechanicalClick();
     if (onToggleAnnotations) {
       onToggleAnnotations();
     } else {
@@ -273,6 +277,7 @@ export function CinematicProductViewer({
   }, [bumpWake, onToggleAnnotations, supportsAnnotations]);
 
   const handleExplode = useCallback(() => {
+    playConfigLatch();
     setIsPlayingSequence(false);
     sequenceElapsedRef.current = 0;
     setSequenceHighlightPartId(null);
@@ -290,6 +295,7 @@ export function CinematicProductViewer({
   }, [bumpWake, profile, requestCustomPose]);
 
   const handleAssemble = useCallback(() => {
+    playConfigLatch();
     setIsPlayingSequence(false);
     sequenceElapsedRef.current = 0;
     setSequenceHighlightPartId(null);
@@ -344,19 +350,8 @@ export function CinematicProductViewer({
     bumpWake();
   }, [bumpWake, handleExplode, onSelectPart, prefersReducedMotion, profile]);
 
-  useEffect(() => {
-    if (!viewerHandleRef) return;
-    viewerHandleRef.current = {
-      startPlayback: handleStartPlayback,
-      explode: handleExplode,
-      assemble: handleAssemble,
-    };
-    return () => {
-      viewerHandleRef.current = null;
-    };
-  }, [handleAssemble, handleExplode, handleStartPlayback, viewerHandleRef]);
-
   const handleResetView = useCallback(() => {
+    playMechanicalClick();
     setIsPlayingSequence(false);
     setSequenceHighlightPartId(null);
     setFocusedPartId(null);
@@ -388,6 +383,7 @@ export function CinematicProductViewer({
 
   const handleSelectPart = useCallback(
     (partId: string | null) => {
+      playConfigLatch();
       setIsPlayingSequence(false);
       setSequenceHighlightPartId(null);
       const nextId = partId === focusedPartId ? null : partId;
@@ -423,6 +419,25 @@ export function CinematicProductViewer({
     },
     [bumpWake, explodeTarget, focusedPartId, onSelectPart, profile, requestCustomPose]
   );
+
+  useEffect(() => {
+    if (!viewerHandleRef) return;
+    viewerHandleRef.current = {
+      startPlayback: handleStartPlayback,
+      explode: handleExplode,
+      assemble: handleAssemble,
+      focusPart: handleSelectPart,
+    };
+    return () => {
+      viewerHandleRef.current = null;
+    };
+  }, [
+    handleAssemble,
+    handleExplode,
+    handleSelectPart,
+    handleStartPlayback,
+    viewerHandleRef,
+  ]);
 
   const handleUserInteractionStart = useCallback(() => {
     userCameraOverriddenRef.current = true;
@@ -561,15 +576,15 @@ export function CinematicProductViewer({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2D2F2B] bg-[#141514] px-4 py-2.5">
         <div className="inline-flex items-center gap-2">
           <span className="h-2 w-2 bg-orange shrink-0" aria-hidden="true" />
-          <span className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[#F5F3EE] tabular-nums">
+          <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-[#F5F3EE] tabular-nums">
             {headerTitle}
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[#F08C4E]">
+          <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-orange-on-dark">
             {phaseLabel}
           </span>
-          <span className="hidden sm:inline font-body text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-[#A8AAA5]">
+          <span className="hidden sm:inline font-body text-[0.75rem] font-medium uppercase tracking-[0.04em] text-[#A8AAA5]">
             {entry.disclaimerLabel}
           </span>
         </div>
@@ -596,14 +611,14 @@ export function CinematicProductViewer({
                     )}
                     aria-hidden="true"
                   />
-                  <span className="font-body text-[0.6875rem] font-medium tracking-[0.04em] text-[#D8D7D2]">
+                  <span className="font-body text-[0.75rem] font-medium text-[#D8D7D2]">
                     {isPlayingSequence
                       ? "Choreographed Showcase · Drag anytime to inspect"
                       : "Click any zone for macro close-up · Drag to orbit"}
                   </span>
                 </div>
                 {prefersReducedMotion && (
-                  <span className="border border-[#2D2F2B] bg-[#121312]/90 px-2.5 py-1 rounded-[2px] font-body text-[0.6875rem] text-[#A8AAA5]">
+                  <span className="border border-[#2D2F2B] bg-[#121312]/90 px-2.5 py-1 rounded-[2px] font-body text-[0.75rem] text-[#C8C9C3]">
                     Reduced motion active · Instant transitions
                   </span>
                 )}
@@ -629,10 +644,12 @@ export function CinematicProductViewer({
               onTransitionSettled={handleTransitionSettled}
               wakeToken={wakeToken}
             />
-            <CinematicModel
-              configuration={resolvedConfig}
-              cinematic={cinematicRuntime}
-            />
+            <CursorReactiveGroup maxPitch={0.065} maxYaw={0.11}>
+              <CinematicModel
+                configuration={resolvedConfig}
+                cinematic={cinematicRuntime}
+              />
+            </CursorReactiveGroup>
             <CameraController
               key={`${productId}-cinematic`}
               cameraConfig={cameraConfig}
@@ -658,7 +675,7 @@ export function CinematicProductViewer({
                   aria-pressed={explodeMode === "exploded" && !isPlayingSequence}
                   onClick={handleExplode}
                   className={cn(
-                    "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                    "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                     explodeMode === "exploded" && !isPlayingSequence
                       ? "border-orange bg-[#242522] text-[#F5F3EE]"
                       : "border-[#383A35] bg-[#141514] text-[#D8D7D2] hover:border-[#A8AAA5] hover:text-[#FFFFFF]"
@@ -677,7 +694,7 @@ export function CinematicProductViewer({
                   aria-pressed={explodeMode === "assembled" && !isPlayingSequence}
                   onClick={handleAssemble}
                   className={cn(
-                    "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                    "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                     explodeMode === "assembled" && !isPlayingSequence
                       ? "border-orange bg-[#242522] text-[#F5F3EE]"
                       : "border-[#383A35] bg-[#141514] text-[#D8D7D2] hover:border-[#A8AAA5] hover:text-[#FFFFFF]"
@@ -697,9 +714,9 @@ export function CinematicProductViewer({
                   aria-pressed={isPlayingSequence}
                   onClick={handleTogglePlay}
                   className={cn(
-                    "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3.5 rounded-[2px] border font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                    "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3.5 rounded-[2px] border font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] unipro-press transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                     prefersReducedMotion
-                      ? "border-[#2D2F2B] bg-[#141514] text-[#6E706B] cursor-not-allowed"
+                      ? "border-[#2D2F2B] bg-[#141514] text-[#8E908A] cursor-not-allowed"
                       : isPlayingSequence
                         ? "border-orange bg-orange text-charcoal cursor-pointer"
                         : "border-[#575953] bg-[#242522] text-[#F5F3EE] hover:border-orange cursor-pointer"
@@ -724,7 +741,7 @@ export function CinematicProductViewer({
                 <button
                   type="button"
                   onClick={handleResetView}
-                  className="inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border border-[#383A35] bg-[#141514] font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-[#D8D7D2] transition-colors duration-150 hover:border-[#A8AAA5] hover:text-[#FFFFFF] cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
+                  className="inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border border-[#383A35] bg-[#141514] font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-[#D8D7D2] unipro-press transition-[background-color,border-color,color,transform] duration-150 hover:border-[#A8AAA5] hover:text-[#FFFFFF] cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
                 >
                   <RotateCcw
                     className="h-3.5 w-3.5 shrink-0"
@@ -742,7 +759,7 @@ export function CinematicProductViewer({
                     aria-pressed={annotationsVisible}
                     onClick={handleToggleAnnotations}
                     className={cn(
-                      "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                      "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                       annotationsVisible
                         ? "border-orange bg-[#242522] text-[#F5F3EE]"
                         : "border-[#383A35] bg-[#141514] text-[#D8D7D2] hover:border-[#A8AAA5] hover:text-[#FFFFFF]"
@@ -765,7 +782,7 @@ export function CinematicProductViewer({
             {/* Component & Macro Camera Focus Strip */}
             <div className="border-t border-[#2A2C28] pt-3 space-y-2.5">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[#A8AAA5]">
+                <span className="mr-1 font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-[#C8C9C3]">
                   Macro Focus:
                 </span>
                 <button
@@ -773,10 +790,10 @@ export function CinematicProductViewer({
                   aria-pressed={activeHighlightPartId === null}
                   onClick={() => handleSelectPart(null)}
                   className={cn(
-                    "inline-flex min-h-[36px] items-center px-2.5 rounded-[2px] border font-body text-[0.75rem] font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                    "inline-flex min-h-[38px] items-center px-2.5 rounded-[2px] border font-body text-[0.75rem] font-medium unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                     activeHighlightPartId === null
                       ? "border-[#A8AAA5] bg-[#242522] text-[#F5F3EE]"
-                      : "border-[#2D2F2B] bg-transparent text-[#A8AAA5] hover:border-[#575953] hover:text-[#F5F3EE]"
+                      : "border-[#2D2F2B] bg-transparent text-[#C8C9C3] hover:border-[#575953] hover:text-[#F5F3EE]"
                   )}
                 >
                   Full Product
@@ -790,10 +807,10 @@ export function CinematicProductViewer({
                       aria-pressed={isFocused}
                       onClick={() => handleSelectPart(part.id)}
                       className={cn(
-                        "inline-flex min-h-[36px] items-center gap-1.5 px-2.5 rounded-[2px] border font-body text-[0.75rem] font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                        "inline-flex min-h-[38px] items-center gap-1.5 px-2.5 rounded-[2px] border font-body text-[0.75rem] font-medium unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                         isFocused
                           ? "border-orange bg-[#242522] text-[#F5F3EE]"
-                          : "border-[#2D2F2B] bg-transparent text-[#A8AAA5] hover:border-[#575953] hover:text-[#F5F3EE]"
+                          : "border-[#2D2F2B] bg-transparent text-[#C8C9C3] hover:border-[#575953] hover:text-[#F5F3EE]"
                       )}
                     >
                       {isFocused && (
@@ -816,7 +833,7 @@ export function CinematicProductViewer({
                   {activePart.summary}
                 </p>
               ) : (
-                <p className="font-body text-[0.75rem] leading-4 text-[#A8AAA5]">
+                <p className="font-body text-[0.75rem] leading-5 text-[#C8C9C3]">
                   {profile.anatomyNote}
                 </p>
               )}

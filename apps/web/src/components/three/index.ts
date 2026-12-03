@@ -15,6 +15,14 @@ export {
   type ViewerCanvasProps,
 } from "./core/ViewerCanvas";
 export {
+  CursorReactiveGroup,
+  type CursorReactiveGroupProps,
+} from "./core/CursorReactiveGroup";
+export {
+  IndustrialFluidField,
+  type IndustrialFluidFieldProps,
+} from "./effects/IndustrialFluidField";
+export {
   ViewerControls,
   type ViewerControlsProps,
 } from "./core/ViewerControls";

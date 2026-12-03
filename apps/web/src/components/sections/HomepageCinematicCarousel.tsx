@@ -13,6 +13,7 @@ import {
   Eyebrow,
   HairlineDivider,
   Heading,
+  ScrollReveal,
   Section,
   Text,
 } from "@/components/ui";
@@ -117,9 +118,8 @@ function getFeaturedSpecsSummary(
 
 /**
  * Flagship Frontpage Cinematic 3D Product Carousel showcasing all eight
- * Phase 1 Unipro product families in dark studio lighting with mechanical
- * sound effects, sequential component macro inspection, and instant links to
- * full specification pages and pre-filled quotations.
+ * Phase 1 Unipro product families in dark studio lighting with sequential
+ * macro inspection, coaxial explosion, and direct links to full specs & RFQ.
  */
 export function HomepageCinematicCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -144,18 +144,21 @@ export function HomepageCinematicCarousel() {
     >
       <Container className="space-y-7 md:space-y-8">
         {/* Carousel Editorial Header + Slide Navigation */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2.5 max-w-[66ch]">
+        <ScrollReveal
+          variant="headline"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+        >
+          <div className="space-y-2.5 max-w-[60ch]">
             <Eyebrow tone="accent">
               01 / INTERACTIVE 3D PRODUCT SHOWCASE
             </Eyebrow>
             <Heading as="h2" variant="h2">
-              Inspect All Eight Core Fasteners in Cinematic 3D
+              Eight Core Fasteners in Cinematic 3D
             </Heading>
             <Text variant="lead" tone="secondary">
               Press <strong className="font-semibold text-charcoal">Play</strong>{" "}
-              for sequential component macro sweeps with mechanical audio, or
-              rotate, explode, and switch products directly on the stage.
+              for coaxial macro sweeps, or orbit, explode, and switch fasteners
+              directly on stage.
             </Text>
           </div>
 
@@ -169,7 +172,7 @@ export function HomepageCinematicCarousel() {
                 type="button"
                 onClick={() => selectIndex(activeIndex - 1)}
                 aria-label={`Previous product: ${prevProduct.name}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-border-strong bg-surface text-charcoal transition-colors hover:border-charcoal hover:bg-surface-subtle cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-border-strong bg-surface text-charcoal unipro-press transition-[background-color,border-color,transform] duration-150 hover:border-charcoal hover:bg-surface-subtle cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
               >
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
               </button>
@@ -177,13 +180,13 @@ export function HomepageCinematicCarousel() {
                 type="button"
                 onClick={() => selectIndex(activeIndex + 1)}
                 aria-label={`Next product: ${nextProduct.name}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-charcoal bg-charcoal text-ink-on-dark transition-colors hover:bg-charcoal/90 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-charcoal bg-charcoal text-ink-on-dark unipro-press transition-[background-color,transform] duration-150 hover:bg-charcoal/90 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
               >
                 <ChevronRight className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
               </button>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* 8-Product Quick-Switch Carousel Strip */}
         <div
@@ -201,7 +204,7 @@ export function HomepageCinematicCarousel() {
                 aria-selected={isSelected}
                 onClick={() => selectIndex(idx)}
                 className={cn(
-                  "relative inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[2px] border px-3.5 font-body text-[0.8125rem] font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                  "relative inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[2px] border px-3.5 font-body text-[0.8125rem] font-semibold unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                   isSelected
                     ? "border-charcoal bg-charcoal text-ink-on-dark"
                     : "border-border-hairline bg-surface text-charcoal hover:border-charcoal hover:bg-surface-subtle"
@@ -209,25 +212,26 @@ export function HomepageCinematicCarousel() {
               >
                 <span
                   className={cn(
-                    "text-[0.6875rem] tabular-nums",
-                    isSelected ? "text-orange" : "text-ink-muted"
+                    "text-[0.75rem] tabular-nums",
+                    isSelected ? "text-orange-on-dark" : "text-ink-muted"
                   )}
                 >
                   {item.index}
                 </span>
                 <span>{item.name}</span>
-                {isSelected && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-orange"
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-0 bottom-0 h-[2px] origin-left bg-orange transition-transform duration-200 ease-[var(--ease-in-out)]",
+                    isSelected ? "scale-x-100" : "scale-x-0"
+                  )}
+                />
               </button>
             );
           })}
         </div>
 
-        {/* Main Split Carousel Stage: 8 Cols Live Dark-Studio Viewer + 4 Cols Engineering Spotlight */}
+        {/* Main Split Carousel Stage: 8 Cols Live Dark-Studio Viewer + 4 Cols Flattened Engineering Spotlight */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <div className="lg:col-span-8 min-w-0">
             <CinematicProductViewer
@@ -236,14 +240,17 @@ export function HomepageCinematicCarousel() {
             />
           </div>
 
-          <div className="lg:col-span-4 min-w-0 flex flex-col justify-between border border-border-strong bg-surface p-5 md:p-6 rounded-[2px] gap-6">
+          <div
+            key={activeProduct.id}
+            className="lg:col-span-4 min-w-0 flex flex-col justify-between border border-border-strong bg-surface p-5 md:p-6 rounded-[2px] gap-6 unipro-panel-in"
+          >
             <div className="space-y-5">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-orange-text">
+                  <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-orange-text">
                     {activeProduct.index} / {activeProduct.productFamily}
                   </span>
-                  <span className="border border-border-hairline bg-canvas px-2 py-0.5 font-body text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-ink-secondary rounded-[2px]">
+                  <span className="border border-border-hairline bg-canvas px-2 py-0.5 font-body text-[0.75rem] font-semibold uppercase tracking-[0.04em] text-ink-secondary rounded-[2px]">
                     {activeProduct.hasCatalogueReference
                       ? "Table Verified"
                       : "Enquiry Specs"}
@@ -261,25 +268,22 @@ export function HomepageCinematicCarousel() {
 
               {featuredSpecs.length > 0 ? (
                 <div className="space-y-2.5">
-                  <p className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                  <p className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                     Transcribed Reference Snapshot
                   </p>
-                  <dl className="grid grid-cols-2 gap-2">
+                  <dl className="grid grid-cols-2 border-t border-b border-border-hairline divide-y divide-x divide-border-hairline bg-canvas/35">
                     {featuredSpecs.map((spec) => (
-                      <div
-                        key={spec.label}
-                        className="border border-border-hairline bg-canvas/60 px-3 py-2 rounded-[2px]"
-                      >
-                        <dt className="font-body text-[0.6875rem] text-ink-secondary">
+                      <div key={spec.label} className="px-3 py-2.5">
+                        <dt className="font-body text-[0.75rem] text-ink-secondary">
                           {spec.label}
                         </dt>
-                        <dd className="font-heading text-[0.875rem] font-semibold text-charcoal tabular-nums">
+                        <dd className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
                           {spec.value}
                         </dd>
                       </div>
                     ))}
                   </dl>
-                  <p className="font-body text-[0.6875rem] leading-4 text-ink-muted">
+                  <p className="font-body text-[0.75rem] leading-5 text-ink-muted">
                     Full size table ({registryEntry.supportedDiameters?.[0]}–
                     {
                       registryEntry.supportedDiameters?.[
@@ -290,11 +294,11 @@ export function HomepageCinematicCarousel() {
                   </p>
                 </div>
               ) : (
-                <div className="border-l-2 border-orange bg-canvas/70 px-3.5 py-3 space-y-1">
-                  <p className="font-body text-[0.75rem] font-semibold text-charcoal">
+                <div className="border-l-2 border-orange pl-3.5 py-1 space-y-1">
+                  <p className="font-body text-[0.8125rem] font-semibold text-charcoal">
                     Illustrative 3D Model · Technical Enquiry
                   </p>
-                  <p className="font-body text-[0.75rem] leading-5 text-ink-secondary">
+                  <p className="font-body text-[0.8125rem] leading-5 text-ink-secondary">
                     {activeProduct.verificationStatus}
                   </p>
                 </div>
@@ -305,6 +309,7 @@ export function HomepageCinematicCarousel() {
               <div className="flex flex-col gap-2.5">
                 <ButtonLink
                   href={activeProduct.route}
+                  transitionTypes={["nav-forward"]}
                   variant="secondary"
                   size="md"
                   showArrow
@@ -317,6 +322,7 @@ export function HomepageCinematicCarousel() {
                   variant="primary"
                   size="md"
                   showArrow
+                  magnetic
                   className="w-full justify-center"
                 >
                   Request Quotation
@@ -335,6 +341,7 @@ export function HomepageCinematicCarousel() {
                 </button>
                 <Link
                   href="/products"
+                  transitionTypes={["nav-forward"]}
                   className="font-body text-[0.75rem] font-semibold text-orange-text hover:underline"
                 >
                   All 8 Products

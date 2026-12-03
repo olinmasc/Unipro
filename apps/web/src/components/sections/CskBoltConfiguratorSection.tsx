@@ -82,7 +82,7 @@ export function CskBoltConfiguratorSection({
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end gap-1.5">
-            <span className="inline-flex items-center gap-2 border border-border-strong bg-surface px-2.5 py-1 font-body text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-charcoal rounded-[2px]">
+            <span className="inline-flex items-center gap-2 border border-border-strong bg-surface px-2.5 py-1 font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-charcoal rounded-[2px]">
               <span
                 className="h-1.5 w-1.5 bg-orange shrink-0"
                 aria-hidden="true"
@@ -115,7 +115,7 @@ export function CskBoltConfiguratorSection({
             {/* Selected Specification Readout Strip (All 6 Page 5 Table 1 fields) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 border border-border-hairline bg-surface rounded-[2px]">
               <div className="px-3 py-2.5 border-b border-r border-border-hairline">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Nominal (d)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -123,7 +123,7 @@ export function CskBoltConfiguratorSection({
                 </p>
               </div>
               <div className="px-3 py-2.5 border-b sm:border-r border-border-hairline">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Pitch (P)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -131,7 +131,7 @@ export function CskBoltConfiguratorSection({
                 </p>
               </div>
               <div className="px-3 py-2.5 border-b border-r sm:border-r-0 border-border-hairline">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Head Ø (dk, max)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -139,7 +139,7 @@ export function CskBoltConfiguratorSection({
                 </p>
               </div>
               <div className="px-3 py-2.5 border-b sm:border-b-0 sm:border-r border-border-hairline">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Head (k, max)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -147,7 +147,7 @@ export function CskBoltConfiguratorSection({
                 </p>
               </div>
               <div className="px-3 py-2.5 border-r border-border-hairline">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Socket (s)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -155,7 +155,7 @@ export function CskBoltConfiguratorSection({
                 </p>
               </div>
               <div className="px-3 py-2.5">
-                <p className="font-body text-[0.6875rem] font-medium text-ink-secondary">
+                <p className="font-body text-[0.75rem] font-medium text-ink-secondary">
                   Key Depth (t)
                 </p>
                 <p className="font-heading text-[0.9375rem] font-semibold text-charcoal tabular-nums">
@@ -229,7 +229,7 @@ export function CskBoltConfiguratorSection({
                   >
                     Illustrative Length Preview
                   </label>
-                  <span className="border border-border-hairline bg-canvas px-2 py-0.5 font-body text-[0.6875rem] font-medium text-ink-secondary rounded-[2px]">
+                  <span className="border border-border-hairline bg-canvas px-2 py-0.5 font-body text-[0.75rem] font-medium text-ink-secondary rounded-[2px]">
                     Illustrative proportion · Not confirmed availability
                   </span>
                 </div>
@@ -308,40 +308,40 @@ export function CskBoltConfiguratorSection({
                     <tr className="bg-charcoal text-ink-on-dark border-b-2 border-orange">
                       <th
                         scope="col"
-                        className="sticky left-0 z-10 bg-charcoal px-4 py-3 font-body text-[0.8125rem] font-semibold whitespace-nowrap"
+                        className="sticky left-0 z-10 bg-charcoal px-3 py-3 font-body text-[0.75rem] font-semibold whitespace-nowrap"
                       >
                         Thread (d)
                       </th>
                       <th
                         scope="col"
-                        className="px-3 py-3 font-body text-[0.8125rem] font-semibold text-right whitespace-nowrap"
+                        className="px-2.5 py-3 font-body text-[0.75rem] font-semibold text-right whitespace-nowrap"
                       >
                         P <span className="font-normal text-steel">(mm)</span>
                       </th>
                       <th
                         scope="col"
-                        className="px-3 py-3 font-body text-[0.8125rem] font-semibold text-right whitespace-nowrap"
+                        className="px-2.5 py-3 font-body text-[0.75rem] font-semibold text-right whitespace-nowrap"
                       >
                         dk, max{" "}
                         <span className="font-normal text-steel">(mm)</span>
                       </th>
                       <th
                         scope="col"
-                        className="px-3 py-3 font-body text-[0.8125rem] font-semibold text-right whitespace-nowrap"
+                        className="px-2.5 py-3 font-body text-[0.75rem] font-semibold text-right whitespace-nowrap"
                       >
                         k, max{" "}
                         <span className="font-normal text-steel">(mm)</span>
                       </th>
                       <th
                         scope="col"
-                        className="px-3 py-3 font-body text-[0.8125rem] font-semibold text-right whitespace-nowrap"
+                        className="px-2.5 py-3 font-body text-[0.75rem] font-semibold text-right whitespace-nowrap"
                       >
                         Socket s{" "}
                         <span className="font-normal text-steel">(mm)</span>
                       </th>
                       <th
                         scope="col"
-                        className="px-4 py-3 font-body text-[0.8125rem] font-semibold text-right whitespace-nowrap"
+                        className="px-3 py-3 font-body text-[0.75rem] font-semibold text-right whitespace-nowrap"
                       >
                         Min. key t{" "}
                         <span className="font-normal text-steel">(mm)</span>
@@ -368,7 +368,7 @@ export function CskBoltConfiguratorSection({
                           <th
                             scope="row"
                             className={cn(
-                              "sticky left-0 z-10 px-4 py-2.5 font-body text-[0.875rem] font-semibold text-charcoal tabular-nums",
+                              "sticky left-0 z-10 px-3 py-2.5 font-body text-[0.8125rem] font-semibold text-charcoal tabular-nums",
                               isSelected
                                 ? "bg-orange-tint shadow-[inset_3px_0_0_#E87532]"
                                 : index % 2 === 0
@@ -383,29 +383,29 @@ export function CskBoltConfiguratorSection({
                                 setSelectedDiameter(row.diameter);
                               }}
                               aria-label={`Select ${row.diameter}`}
-                              className="inline-flex items-center gap-2 text-left font-semibold text-charcoal cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
+                              className="inline-flex items-center gap-1.5 text-left font-semibold text-charcoal cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
                             >
                               <span>{row.diameter}</span>
                               {isSelected && (
-                                <span className="text-[0.6875rem] font-semibold text-orange-text">
+                                <span className="text-[0.75rem] font-semibold text-orange-text">
                                   Active
                                 </span>
                               )}
                             </button>
                           </th>
-                          <td className="px-3 py-2.5 text-right font-body text-[0.875rem] text-charcoal tabular-nums">
+                          <td className="px-2.5 py-2.5 text-right font-body text-[0.8125rem] text-charcoal tabular-nums">
                             {formatCskPitchMm(row.P)}
                           </td>
-                          <td className="px-3 py-2.5 text-right font-body text-[0.875rem] text-charcoal tabular-nums">
+                          <td className="px-2.5 py-2.5 text-right font-body text-[0.8125rem] text-charcoal tabular-nums">
                             {formatCskHeadMetricMm(row.dkMax)}
                           </td>
-                          <td className="px-3 py-2.5 text-right font-body text-[0.875rem] text-charcoal tabular-nums">
+                          <td className="px-2.5 py-2.5 text-right font-body text-[0.8125rem] text-charcoal tabular-nums">
                             {formatCskHeadMetricMm(row.kMax)}
                           </td>
-                          <td className="px-3 py-2.5 text-right font-body text-[0.875rem] text-charcoal tabular-nums">
+                          <td className="px-2.5 py-2.5 text-right font-body text-[0.8125rem] text-charcoal tabular-nums">
                             {formatCskSocketMm(row.s)}
                           </td>
-                          <td className="px-4 py-2.5 text-right font-body text-[0.875rem] text-charcoal tabular-nums">
+                          <td className="px-3 py-2.5 text-right font-body text-[0.8125rem] text-charcoal tabular-nums">
                             {formatCskKeyEngagementMm(row.t)}
                           </td>
                         </tr>

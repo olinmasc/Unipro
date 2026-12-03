@@ -6,7 +6,10 @@ import {
   Eyebrow,
   HairlineDivider,
   Heading,
+  ScrollReveal,
   Section,
+  StaggerGrid,
+  StaggerItem,
   Text,
 } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -86,7 +89,10 @@ export function HomepageIndustriesSection() {
         className="scroll-mt-20"
       >
         <Container className="space-y-8 md:space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <ScrollReveal
+            variant="headline"
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+          >
             <div className="space-y-2.5 max-w-[58ch]">
               <Eyebrow>04 / LINKED INDUSTRIES</Eyebrow>
               <Heading as="h2" variant="h2">
@@ -101,7 +107,7 @@ export function HomepageIndustriesSection() {
             <div
               role="group"
               aria-label="Filter industries by sector"
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-wrap items-center gap-1.5 lg:shrink-0"
             >
               {SECTOR_FILTERS.map((sector) => {
                 const isActive = selectedSector === sector;
@@ -116,7 +122,7 @@ export function HomepageIndustriesSection() {
                       }
                     }}
                     className={cn(
-                      "inline-flex min-h-[38px] items-center gap-1.5 rounded-[2px] border px-3 font-body text-[0.75rem] font-semibold transition-all duration-150 active:translate-y-[1px] cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                      "inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-3 font-body text-[0.75rem] font-semibold unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                       isActive
                         ? "border-charcoal bg-charcoal text-ink-on-dark"
                         : "border-border-hairline bg-surface text-charcoal hover:border-charcoal"
@@ -133,7 +139,7 @@ export function HomepageIndustriesSection() {
                 );
               })}
             </div>
-          </div>
+          </ScrollReveal>
 
           <div
             key={selectedSector}
@@ -153,7 +159,7 @@ export function HomepageIndustriesSection() {
                       {industry.name}
                     </span>
                   </div>
-                  <span className="font-body text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-ink-muted">
+                  <span className="font-body text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ink-muted">
                     {industry.group}
                   </span>
                 </li>
@@ -173,12 +179,12 @@ export function HomepageIndustriesSection() {
       >
         <Container className="space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-5 space-y-3">
+            <ScrollReveal variant="headline" className="lg:col-span-5 space-y-3">
               <Eyebrow>05 / ABOUT UNIPRO FASTENERS</Eyebrow>
               <Heading as="h2" variant="h2">
                 Established in 2000. Precision cold forging from Vasai East.
               </Heading>
-            </div>
+            </ScrollReveal>
 
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-3 max-w-[64ch]">
@@ -200,24 +206,31 @@ export function HomepageIndustriesSection() {
 
               <HairlineDivider />
 
-              <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {HERITAGE_SNAPSHOT.map((cell) => (
-                  <div
-                    key={cell.label}
-                    className="border border-border-hairline bg-surface p-4 rounded-[2px] space-y-1 transition-colors duration-150 hover:border-charcoal"
-                  >
-                    <dt className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
-                      {cell.label}
-                    </dt>
-                    <dd className="font-heading text-[1.0625rem] font-bold text-charcoal tabular-nums">
-                      {cell.value}
-                    </dd>
-                    <dd className="font-body text-[0.75rem] leading-4 text-ink-muted">
-                      {cell.detail}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <StaggerGrid>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border-hairline bg-surface divide-y sm:divide-y-0 lg:divide-x divide-border-hairline rounded-[2px]">
+                  {HERITAGE_SNAPSHOT.map((cell, index) => (
+                    <StaggerItem
+                      key={cell.label}
+                      index={index}
+                      className={cn(
+                        "p-4 md:p-5 space-y-1 transition-colors duration-150 hover:bg-canvas/50",
+                        index < 2 ? "sm:border-b sm:border-border-hairline lg:border-b-0" : "",
+                        index % 2 === 1 ? "sm:border-l sm:border-border-hairline lg:border-l-0" : ""
+                      )}
+                    >
+                      <dt className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-ink-secondary">
+                        {cell.label}
+                      </dt>
+                      <dd className="font-heading text-[1.0625rem] font-bold text-charcoal tabular-nums">
+                        {cell.value}
+                      </dd>
+                      <dd className="font-body text-[0.75rem] leading-5 text-ink-muted">
+                        {cell.detail}
+                      </dd>
+                    </StaggerItem>
+                  ))}
+                </dl>
+              </StaggerGrid>
             </div>
           </div>
         </Container>

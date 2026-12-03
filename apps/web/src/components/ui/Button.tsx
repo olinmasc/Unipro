@@ -1,11 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import {
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
   type ReactNode,
+  useRef,
 } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useMagneticCta } from "@/lib/motion";
+import { playHoverTick, playMechanicalClick } from "@/lib/sound";
 
 export type ButtonVariant =
   | "primary"
@@ -18,7 +23,7 @@ export type ButtonVariant =
 export type ButtonSize = "sm" | "md" | "lg";
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 font-body font-semibold rounded-[2px] transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-[1px] active:translate-y-[1px] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer";
+  "inline-flex items-center justify-center gap-2 font-body font-semibold rounded-[2px] focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
@@ -56,6 +61,7 @@ const LINK_SIZE_CLASSES: Record<ButtonSize, string> = {
 function getButtonClassName(
   variant: ButtonVariant,
   size: ButtonSize,
+  isMagnetic: boolean,
   className?: string
 ) {
   const sizeClass =
@@ -65,13 +71,23 @@ function getButtonClassName(
         ? LINK_SIZE_CLASSES[size]
         : SIZE_CLASSES[size];
 
-  return cn(BASE_CLASSES, VARIANT_CLASSES[variant], sizeClass, className);
+  const motionClass = isMagnetic
+    ? "unipro-magnetic"
+    : "unipro-press unipro-hover-lift";
+
+  return cn(BASE_CLASSES, motionClass, VARIANT_CLASSES[variant], sizeClass, className);
+}
+
+function isPrimaryVariant(variant: ButtonVariant): boolean {
+  return variant === "primary" || variant === "dark-primary";
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   showArrow?: boolean;
+  /** Enables subtle damped magnetic cursor attraction (honored strictly on primary CTAs). */
+  magnetic?: boolean;
   children: ReactNode;
 }
 
@@ -79,21 +95,42 @@ export function Button({
   variant = "primary",
   size = "md",
   showArrow = false,
+  magnetic = false,
   type = "button",
   children,
   className,
+  onClick,
+  onPointerEnter,
   ...props
 }: ButtonProps) {
+  const btnRef = useRef<HTMLButtonElement | null>(null);
+  const isMagneticActive = Boolean(magnetic && isPrimaryVariant(variant));
+  useMagneticCta(btnRef, isMagneticActive);
+
   return (
     <button
+      ref={btnRef}
       type={type}
-      className={getButtonClassName(variant, size, className)}
+      className={cn(
+        showArrow && "group",
+        getButtonClassName(variant, size, isMagneticActive, className)
+      )}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") {
+          playHoverTick();
+        }
+        onPointerEnter?.(event);
+      }}
+      onClick={(event) => {
+        playMechanicalClick();
+        onClick?.(event);
+      }}
       {...props}
     >
       <span>{children}</span>
       {(showArrow || variant === "editorial-link") && (
         <ArrowRight
-          className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-1"
+          className="h-4 w-4 shrink-0 unipro-arrow-shift"
           strokeWidth={1.5}
           aria-hidden="true"
         />
@@ -108,6 +145,10 @@ export interface ButtonLinkProps
   variant?: ButtonVariant;
   size?: ButtonSize;
   showArrow?: boolean;
+  /** Enables subtle damped magnetic cursor attraction (honored strictly on primary CTAs). */
+  magnetic?: boolean;
+  /** App Router ViewTransition types (e.g. ["nav-forward"] or ["nav-back"]). */
+  transitionTypes?: string[];
   children: ReactNode;
 }
 
@@ -116,20 +157,43 @@ export function ButtonLink({
   variant = "primary",
   size = "md",
   showArrow = false,
+  magnetic = false,
+  transitionTypes,
   children,
   className,
+  onClick,
+  onPointerEnter,
   ...props
 }: ButtonLinkProps) {
+  const linkRef = useRef<HTMLAnchorElement | null>(null);
+  const isMagneticActive = Boolean(magnetic && isPrimaryVariant(variant));
+  useMagneticCta(linkRef, isMagneticActive);
+
   return (
     <Link
+      ref={linkRef}
       href={href}
-      className={getButtonClassName(variant, size, className)}
+      transitionTypes={transitionTypes}
+      className={cn(
+        showArrow && "group",
+        getButtonClassName(variant, size, isMagneticActive, className)
+      )}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") {
+          playHoverTick();
+        }
+        onPointerEnter?.(event);
+      }}
+      onClick={(event) => {
+        playMechanicalClick();
+        onClick?.(event);
+      }}
       {...props}
     >
       <span>{children}</span>
       {(showArrow || variant === "editorial-link") && (
         <ArrowRight
-          className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-1"
+          className="h-4 w-4 shrink-0 unipro-arrow-shift"
           strokeWidth={1.5}
           aria-hidden="true"
         />

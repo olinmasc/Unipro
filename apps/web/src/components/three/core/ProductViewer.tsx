@@ -20,6 +20,7 @@ import {
   type CameraPreset,
   type ProductConfiguration,
 } from "./viewer-types";
+import { CursorReactiveGroup } from "./CursorReactiveGroup";
 import { ViewerCanvas, useViewerReducedMotion } from "./ViewerCanvas";
 import { ViewerControls } from "./ViewerControls";
 import { ViewerLighting } from "./ViewerLighting";
@@ -158,11 +159,11 @@ export function ProductViewer({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline bg-canvas px-4 py-2.5">
         <div className="inline-flex items-center gap-2">
           <span className="h-2 w-2 bg-orange shrink-0" aria-hidden="true" />
-          <span className="font-body text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-charcoal tabular-nums">
+          <span className="font-body text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-charcoal tabular-nums">
             {headerTitle}
           </span>
         </div>
-        <span className="font-body text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-ink-secondary">
+        <span className="font-body text-[0.75rem] font-medium uppercase tracking-[0.06em] text-ink-secondary">
           {entry.disclaimerLabel}
         </span>
       </div>
@@ -179,7 +180,9 @@ export function ProductViewer({
               shadowKey={shadowKey}
               shadowY={cameraConfig.shadowY}
             />
-            <ModelComponent configuration={resolvedConfig} />
+            <CursorReactiveGroup maxPitch={0.075} maxYaw={0.12}>
+              <ModelComponent configuration={resolvedConfig} />
+            </CursorReactiveGroup>
             <CameraController
               key={productId}
               cameraConfig={cameraConfig}

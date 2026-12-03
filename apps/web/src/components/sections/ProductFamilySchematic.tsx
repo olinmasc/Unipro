@@ -18,7 +18,7 @@ export function ProductFamilySchematic({
   return (
     <svg
       viewBox="0 0 280 210"
-      className="h-full w-full transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.03]"
+      className="h-full w-full"
       role="img"
       aria-label={`${familyName} orthographic technical schematic`}
     >

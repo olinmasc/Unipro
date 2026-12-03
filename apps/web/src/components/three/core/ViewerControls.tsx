@@ -48,7 +48,7 @@ export function ViewerControls({
                 aria-pressed={isSelected}
                 onClick={() => onSelectPreset(preset.id)}
                 className={cn(
-                  "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border font-body text-[0.8125rem] font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
+                  "inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border font-body text-[0.8125rem] font-semibold unipro-press transition-[background-color,border-color,color,transform] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2",
                   isSelected
                     ? "border-charcoal bg-charcoal text-ink-on-dark"
                     : "border-border-hairline bg-canvas/60 text-charcoal hover:border-charcoal hover:bg-surface-subtle"
@@ -69,7 +69,7 @@ export function ViewerControls({
             type="button"
             onClick={onReset}
             aria-label="Reset camera view"
-            className="inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border border-border-strong bg-surface font-body text-[0.8125rem] font-semibold text-charcoal transition-colors duration-150 hover:border-charcoal hover:bg-surface-subtle cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
+            className="inline-flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3 rounded-[2px] border border-border-strong bg-surface font-body text-[0.8125rem] font-semibold text-charcoal unipro-press transition-[background-color,border-color,color,transform] duration-150 hover:border-charcoal hover:bg-surface-subtle cursor-pointer focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
           >
             <RotateCcw
               className="h-3.5 w-3.5 shrink-0"
