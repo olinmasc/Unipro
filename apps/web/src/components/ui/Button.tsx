@@ -10,7 +10,6 @@ import {
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useMagneticCta } from "@/lib/motion";
-import { playHoverTick, playMechanicalClick } from "@/lib/sound";
 
 export type ButtonVariant =
   | "primary"
@@ -115,16 +114,8 @@ export function Button({
         showArrow && "group",
         getButtonClassName(variant, size, isMagneticActive, className)
       )}
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") {
-          playHoverTick();
-        }
-        onPointerEnter?.(event);
-      }}
-      onClick={(event) => {
-        playMechanicalClick();
-        onClick?.(event);
-      }}
+      onPointerEnter={onPointerEnter}
+      onClick={onClick}
       {...props}
     >
       <span>{children}</span>
@@ -178,16 +169,8 @@ export function ButtonLink({
         showArrow && "group",
         getButtonClassName(variant, size, isMagneticActive, className)
       )}
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") {
-          playHoverTick();
-        }
-        onPointerEnter?.(event);
-      }}
-      onClick={(event) => {
-        playMechanicalClick();
-        onClick?.(event);
-      }}
+      onPointerEnter={onPointerEnter}
+      onClick={onClick}
       {...props}
     >
       <span>{children}</span>

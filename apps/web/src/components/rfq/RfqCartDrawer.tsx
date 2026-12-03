@@ -34,7 +34,6 @@ import {
   subscribeEnquiryBus,
   updateQueuedEnquiryItem,
 } from "@/lib/enquiry-bus";
-import { playConfigLatch, playMechanicalClick } from "@/lib/sound";
 
 const WHATSAPP_NUMBER = "919323618548";
 
@@ -125,7 +124,6 @@ export function RfqCartDrawer() {
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const closeDrawer = useCallback(() => {
-    playMechanicalClick();
     setOpen(false);
     resume();
     window.requestAnimationFrame(() => previousFocusRef.current?.focus());
@@ -195,7 +193,6 @@ export function RfqCartDrawer() {
       setSubmitError("Drawing file exceeds the 10 MB upload limit.");
       return;
     }
-    playConfigLatch();
     setDrawingFile(file);
   };
 
@@ -215,7 +212,6 @@ export function RfqCartDrawer() {
 
     setSubmitError(null);
     setIsSubmitting(true);
-    playConfigLatch();
 
     const bomLines = items.map(formatLineLabel);
     const primaryItem = items[0];
@@ -437,7 +433,6 @@ export function RfqCartDrawer() {
                 <button
                   type="button"
                   onClick={() => {
-                    playMechanicalClick();
                     void navigator.clipboard
                       ?.writeText(buildReceiptText(receipt))
                       .then(() => {
@@ -489,7 +484,6 @@ export function RfqCartDrawer() {
                     <button
                       type="button"
                       onClick={() => {
-                        playMechanicalClick();
                         clearQueuedEnquiryItems();
                       }}
                       className="font-body text-[0.75rem] font-semibold text-ink-secondary hover:text-charcoal cursor-pointer"
@@ -528,7 +522,6 @@ export function RfqCartDrawer() {
                           <button
                             type="button"
                             onClick={() => {
-                              playMechanicalClick();
                               removeQueuedEnquiryItem(item.id);
                             }}
                             aria-label={`Remove ${item.productLabel} from RFQ list`}

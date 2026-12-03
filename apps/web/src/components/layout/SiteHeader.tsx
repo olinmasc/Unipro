@@ -9,7 +9,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { BrandLogo, Button, ButtonLink, Container, Eyebrow, SoundToggle } from "@/components/ui";
+import { BrandLogo, Button, ButtonLink, Container, Eyebrow } from "@/components/ui";
 import {
   CAPABILITY_NAV_ITEMS,
   PHASE_ONE_FAMILIES,
@@ -233,9 +233,8 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Right: Sound Toggle, Search Trigger, Request a Quote CTA & Mobile Drawer Trigger */}
+          {/* Right: Search Trigger, Request a Quote CTA & Mobile Drawer Trigger */}
           <div className="flex shrink-0 items-center gap-2 xl:gap-2.5">
-            <SoundToggle variant="header" />
             <button
               type="button"
               onClick={openSearchByClick}
@@ -640,7 +639,6 @@ export function SiteHeader() {
           </div>
 
           <div className="border-t border-border-hairline bg-surface p-4 md:p-6 space-y-3">
-            <SoundToggle variant="drawer" />
             <Button
               type="button"
               onClick={() => {

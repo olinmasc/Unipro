@@ -27,7 +27,6 @@ import {
   getQueuedEnquiryItems,
   removeQueuedEnquiryItem,
 } from "@/lib/enquiry-bus";
-import { playConfigLatch, playMechanicalClick } from "@/lib/sound";
 import {
   answerWithDeterministicEngine,
   type AssistAction,
@@ -124,7 +123,6 @@ export function UniproAssist() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        playMechanicalClick();
         setOpen(false);
         window.requestAnimationFrame(() => launcherRef.current?.focus());
         return;
@@ -164,12 +162,10 @@ export function UniproAssist() {
   }, [turns, isSending, open]);
 
   const openDrawer = () => {
-    playMechanicalClick();
     setOpen(true);
   };
 
   const closeDrawer = () => {
-    playMechanicalClick();
     setOpen(false);
     window.requestAnimationFrame(() => launcherRef.current?.focus());
   };
@@ -179,7 +175,6 @@ export function UniproAssist() {
       const clean = rawText.trim();
       if (!clean || isSending) return;
 
-      playMechanicalClick();
       setInputValue("");
       const userTurn: ChatTurn = {
         id: `user-${Date.now()}`,
@@ -233,7 +228,6 @@ export function UniproAssist() {
 
   const handleQueueAction = (action: AssistAction) => {
     if (!action.productId) return;
-    playConfigLatch();
     const updated = addQueuedEnquiryItem({
       productId: action.productId,
       productLabel: action.productLabel ?? action.productId,
@@ -249,7 +243,6 @@ export function UniproAssist() {
   };
 
   const handleNavigate = (href: string) => {
-    playMechanicalClick();
     setOpen(false);
 
     if (pathname === "/" && href.startsWith("/#")) {
@@ -384,7 +377,6 @@ export function UniproAssist() {
                     type="button"
                     aria-label={`Remove ${item.productLabel} from queued enquiry`}
                     onClick={() => {
-                      playMechanicalClick();
                       setQueuedItems(removeQueuedEnquiryItem(item.id));
                     }}
                     className="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-[2px] text-ink-secondary hover:bg-surface-subtle hover:text-charcoal cursor-pointer"

@@ -7,7 +7,6 @@ import { Eyebrow, Heading, Text } from "@/components/ui";
 import { type ProductFamilyId } from "@/data/product-families";
 import { cn } from "@/lib/cn";
 import { addQueuedEnquiryItem } from "@/lib/enquiry-bus";
-import { playConfigLatch } from "@/lib/sound";
 import {
   getFamilyItem,
   lookupFamilyDimension,
@@ -45,7 +44,6 @@ export function FastenerSpecComparator() {
   const [justQueuedId, setJustQueuedId] = useState<string | null>(null);
 
   const handleQueue = (familyId: ProductFamilyId, name: string) => {
-    playConfigLatch();
     addQueuedEnquiryItem({
       productId: familyId,
       productLabel: name,
@@ -93,7 +91,6 @@ export function FastenerSpecComparator() {
                 role="radio"
                 aria-checked={active}
                 onClick={() => {
-                  playConfigLatch();
                   setSelectedDiameter(dia);
                 }}
                 className={cn(

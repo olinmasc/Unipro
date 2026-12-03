@@ -22,7 +22,6 @@ import {
   getQueuedEnquiryItems,
   removeQueuedEnquiryItem,
 } from "@/lib/enquiry-bus";
-import { playConfigLatch, playMechanicalClick } from "@/lib/sound";
 import {
   Button,
   Container,
@@ -168,12 +167,10 @@ export function HomepageEnquirySection() {
       event.target.value = "";
       return;
     }
-    playConfigLatch();
     setDrawingFile(file);
   };
 
   const handleClearFile = () => {
-    playMechanicalClick();
     setDrawingFile(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
@@ -186,7 +183,6 @@ export function HomepageEnquirySection() {
 
     setSubmitError(null);
     setIsSubmitting(true);
-    playConfigLatch();
 
     const productObj = isProductFamilyId(effectiveProductId)
       ? getProductFamilyById(effectiveProductId)
@@ -397,7 +393,6 @@ export function HomepageEnquirySection() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => playMechanicalClick()}
                   className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[2px] border border-charcoal bg-charcoal px-4 font-body text-[0.8125rem] font-semibold text-ink-on-dark unipro-press transition-colors hover:border-orange hover:bg-[#191A18] focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
                 >
                   <MessageCircle className="h-4 w-4 text-orange-on-dark shrink-0" strokeWidth={1.7} aria-hidden="true" />
@@ -407,7 +402,6 @@ export function HomepageEnquirySection() {
                 <a
                   href="/downloads/unipro-fasteners-catalogue.pdf"
                   download="Unipro-Fasteners-Catalogue.pdf"
-                  onClick={() => playMechanicalClick()}
                   className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[2px] border border-border-strong bg-canvas px-4 font-body text-[0.8125rem] font-semibold text-charcoal unipro-press transition-colors hover:border-charcoal hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-2"
                 >
                   <FileDown className="h-4 w-4 text-orange-text shrink-0" strokeWidth={1.7} aria-hidden="true" />
@@ -515,7 +509,6 @@ export function HomepageEnquirySection() {
                   <button
                     type="button"
                     onClick={() => {
-                      playMechanicalClick();
                       void navigator.clipboard
                         ?.writeText(buildRfqPlainText(submitted))
                         .then(() => {
@@ -553,7 +546,6 @@ export function HomepageEnquirySection() {
                       <button
                         type="button"
                         onClick={() => {
-                          playMechanicalClick();
                           setQueuedItems(clearQueuedEnquiryItems());
                         }}
                         className="font-body text-[0.75rem] font-medium text-ink-secondary hover:text-charcoal cursor-pointer"
@@ -575,7 +567,6 @@ export function HomepageEnquirySection() {
                             type="button"
                             aria-label={`Remove ${item.productLabel} from enquiry queue`}
                             onClick={() => {
-                              playMechanicalClick();
                               setQueuedItems(removeQueuedEnquiryItem(item.id));
                             }}
                             className="inline-flex h-4 w-4 items-center justify-center rounded-[2px] text-ink-secondary hover:text-charcoal cursor-pointer"

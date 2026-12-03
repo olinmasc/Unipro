@@ -9,7 +9,6 @@ import {
   getHexBoltDimensionByDiameter,
 } from "@/data/hex-bolt-dimensions";
 import { cn } from "@/lib/cn";
-import { playConfigLatch, playHoverTick } from "@/lib/sound";
 
 type DimensionKey = "s" | "k" | "P" | "d" | "L";
 
@@ -56,7 +55,6 @@ export function HeroBlueprintVisual() {
 
   const selectDim = (dim: DimensionKey) => {
     if (activeDim !== dim) {
-      playConfigLatch();
       setActiveDim(dim);
     }
   };
@@ -97,7 +95,6 @@ export function HeroBlueprintVisual() {
                 aria-pressed={isSelected}
                 onClick={() => selectDim(dim)}
                 onMouseEnter={() => {
-                  playHoverTick();
                   setActiveDim(dim);
                 }}
                 className={cn(

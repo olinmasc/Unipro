@@ -14,7 +14,6 @@ import {
 } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { usePrefersReducedMotion } from "@/lib/motion";
-import { playMechanicalClick } from "@/lib/sound";
 
 type SectorFilter =
   | "All"
@@ -265,7 +264,6 @@ export function HomepageIndustriesSection() {
                     aria-pressed={isActive}
                     onClick={() => {
                       if (selectedSector !== sector) {
-                        playMechanicalClick();
                         setSelectedSector(sector);
                       }
                     }}

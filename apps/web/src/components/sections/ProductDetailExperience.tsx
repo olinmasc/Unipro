@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
-import { playConfigLatch } from "@/lib/sound";
 import {
   CinematicProductViewer,
   type CinematicViewerHandle,
@@ -372,7 +371,6 @@ export function ProductDetailExperience({
     registryEntry.supportedDiameters;
 
   const handleSelectDiameter = (dia: string) => {
-    playConfigLatch();
     if (productId === "hex-bolts") setHexDiameter(dia as HexBoltDiameterLabel);
     else if (productId === "allen-bolts")
       setAllenDiameter(dia as AllenBoltDiameterLabel);
@@ -631,7 +629,6 @@ export function ProductDetailExperience({
                               type="button"
                               aria-pressed={isSelected}
                               onClick={() => {
-                                playConfigLatch();
                                 setWasherVariant(item.id);
                               }}
                               className={cn(
@@ -673,7 +670,6 @@ export function ProductDetailExperience({
                               type="button"
                               aria-pressed={isSelected}
                               onClick={() => {
-                                playConfigLatch();
                                 setStudVariant(item.id);
                               }}
                               className={cn(
@@ -765,7 +761,6 @@ export function ProductDetailExperience({
                             key={preset.label}
                             type="button"
                             onClick={() => {
-                            playConfigLatch();
                             setLengthPreviewRatio(preset.ratio);
                           }}
                             className={cn(

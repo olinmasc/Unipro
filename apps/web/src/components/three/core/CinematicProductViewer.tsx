@@ -20,11 +20,6 @@ import {
 } from "lucide-react";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { cn } from "@/lib/cn";
-import {
-  playConfigLatch,
-  playMechanicalClick,
-  playServoSwoosh,
-} from "@/lib/sound";
 import { evaluateCinematicTimeline } from "../animation/animation-math";
 import {
   type CinematicRuntimeProps,
@@ -275,7 +270,6 @@ export function CinematicProductViewer({
 
   const handleToggleAnnotations = useCallback(() => {
     if (!supportsAnnotations) return;
-    playMechanicalClick();
     if (onToggleAnnotations) {
       onToggleAnnotations();
     } else {
@@ -285,7 +279,6 @@ export function CinematicProductViewer({
   }, [bumpWake, onToggleAnnotations, supportsAnnotations]);
 
   const handleExplode = useCallback(() => {
-    playServoSwoosh("explode");
     setIsPlayingSequence(false);
     sequenceElapsedRef.current = 0;
     setSequenceHighlightPartId(null);
@@ -303,7 +296,6 @@ export function CinematicProductViewer({
   }, [bumpWake, profile, requestCustomPose]);
 
   const handleAssemble = useCallback(() => {
-    playServoSwoosh("assemble");
     setIsPlayingSequence(false);
     sequenceElapsedRef.current = 0;
     setSequenceHighlightPartId(null);
@@ -359,7 +351,6 @@ export function CinematicProductViewer({
   }, [bumpWake, handleExplode, onSelectPart, prefersReducedMotion, profile]);
 
   const handleResetView = useCallback(() => {
-    playMechanicalClick();
     setIsPlayingSequence(false);
     setSequenceHighlightPartId(null);
     setFocusedPartId(null);
@@ -391,7 +382,6 @@ export function CinematicProductViewer({
 
   const handleSelectPart = useCallback(
     (partId: string | null) => {
-      playConfigLatch();
       setIsPlayingSequence(false);
       setSequenceHighlightPartId(null);
       const nextId = partId === focusedPartId ? null : partId;

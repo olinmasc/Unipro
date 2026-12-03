@@ -13,7 +13,7 @@ import {
 } from "@/components/ui";
 import { IndustrialFluidField } from "@/components/three";
 import { cn } from "@/lib/cn";
-import { ColdForgingProcessScrubber } from "./ColdForgingProcessScrubber";
+import { ColdForgingSimulator } from "./ColdForgingSimulator";
 
 const CAPABILITY_TABS = [
   {
@@ -236,7 +236,7 @@ export function HomepageCapabilitiesSection() {
         </div>
 
         {/* Interactive 5-Stage Cold Forging Process Simulator */}
-        <ColdForgingProcessScrubber />
+        <ColdForgingSimulator />
 
         {/* Separated Materials & Surface Finishes Ledger (#materials) */}
         <ScrollReveal

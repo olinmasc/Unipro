@@ -12,7 +12,6 @@ import {
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import { cn } from "@/lib/cn";
-import { setAmbientHum } from "@/lib/sound";
 import { type ViewerThemeMode } from "../animation/animation-types";
 import { type CameraConfig } from "./viewer-types";
 
@@ -123,8 +122,6 @@ export function ViewerCanvas({
   const [webglLost, setWebglLost] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
   const [isMobilePointer] = useState<boolean>(() => detectCoarsePointer());
-
-  useEffect(() => () => setAmbientHum(false), []);
 
   useEffect(() => {
     if (!lazyMount || hasEnteredViewport) return;
@@ -250,8 +247,6 @@ export function ViewerCanvas({
       role="region"
       tabIndex={0}
       onKeyDown={onKeyDown}
-      onPointerEnter={() => setAmbientHum(true)}
-      onPointerLeave={() => setAmbientHum(false)}
       aria-label={ariaLabel}
       className={cn(
         "relative h-[320px] sm:h-[400px] lg:h-[480px] w-full touch-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-orange focus-visible:outline-offset-[-2px]",

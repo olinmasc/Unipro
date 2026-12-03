@@ -38,4 +38,3 @@ export {
   type StaggerGridProps,
 } from "./Motion";
 export { InertialCard, type InertialCardProps } from "./InertialCard";
-export { SoundToggle, useSoundEnabled, type SoundToggleProps } from "./SoundToggle";

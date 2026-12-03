@@ -699,4 +699,65 @@ html.lenis body {
     flex-wrap: wrap;
     width: 100% !important;
   }
+
+  .unipro-grain-stream {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Multi-Stage Cold Forging Simulator: Range Scrubber & Grain Flow
+   ========================================================================== */
+
+@keyframes unipro-grain-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -28;
+  }
+}
+
+.unipro-grain-stream {
+  animation: unipro-grain-flow 1.8s linear infinite;
+}
+
+.unipro-forge-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+
+.unipro-forge-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #0e0e10;
+  box-shadow: 0 0 0 2px #f97316, 0 2px 6px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.unipro-forge-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.unipro-forge-scrubber::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #0e0e10;
+  box-shadow: 0 0 0 2px #f97316, 0 2px 6px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.unipro-forge-scrubber:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 4px;
 }

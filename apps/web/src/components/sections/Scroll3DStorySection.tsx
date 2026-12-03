@@ -26,7 +26,6 @@ import {
   type HexBoltDiameterLabel,
 } from "@/data/hex-bolt-dimensions";
 import { cn } from "@/lib/cn";
-import { playConfigLatch } from "@/lib/sound";
 
 const STORY_DIAMETERS: readonly HexBoltDiameterLabel[] = ["M6", "M8", "M12"];
 
@@ -173,7 +172,6 @@ export function Scroll3DStorySection() {
 
   const selectChapter = useCallback(
     (index: number) => {
-      playConfigLatch();
       const clamped = Math.max(0, Math.min(STORY_BEATS.length - 1, index));
       const beat = STORY_BEATS[clamped];
       userOverrodeCameraRef.current = false;

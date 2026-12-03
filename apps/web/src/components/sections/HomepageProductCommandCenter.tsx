@@ -68,7 +68,6 @@ import {
   openRfqCartDrawer,
   subscribeEnquiryBus,
 } from "@/lib/enquiry-bus";
-import { playConfigLatch, playMechanicalClick } from "@/lib/sound";
 
 const QUICK_SCALING_SIZES = ["M3", "M6", "M8", "M10", "M12", "M16"] as const;
 const QUICK_LENGTH_OPTIONS = ["20 mm", "40 mm", "60 mm", "100 mm"] as const;
@@ -235,7 +234,6 @@ export function HomepageProductCommandCenter() {
 
   const handleSelectProduct = (id: ProductFamilyId) => {
     if (id === activeProductId) return;
-    playConfigLatch();
     setActiveProductId(id);
     setJustAdded(false);
   };
@@ -243,19 +241,16 @@ export function HomepageProductCommandCenter() {
   const handleSelectSwatch = (swatchId: string) => {
     const swatch = SHOWCASE_FINISH_SWATCHES.find((s) => s.id === swatchId);
     if (!swatch) return;
-    playConfigLatch();
     setActiveSwatchId(swatchId);
     setConfigMaterial(swatch.rfqMaterial);
     setConfigFinish(swatch.rfqFinish);
   };
 
   const handleSelectSize = (dia: string) => {
-    playConfigLatch();
     setSelectedDiameter(dia);
   };
 
   const handleAddToRfq = () => {
-    playConfigLatch();
     addQueuedEnquiryItem({
       productId: activeProduct.id,
       productLabel: activeProduct.name,
@@ -562,7 +557,6 @@ export function HomepageProductCommandCenter() {
                   <button
                     type="button"
                     onClick={() => {
-                      playMechanicalClick();
                       openRfqCartDrawer();
                     }}
                     className="inline-flex items-center gap-1.5 font-body text-[0.75rem] font-semibold text-orange-text hover:underline cursor-pointer"
@@ -647,7 +641,6 @@ export function HomepageProductCommandCenter() {
                           key={lenOpt}
                           type="button"
                           onClick={() => {
-                            playConfigLatch();
                             setLengthInput(lenOpt);
                           }}
                           className={cn(
@@ -742,7 +735,6 @@ export function HomepageProductCommandCenter() {
                         key={qtyChip}
                         type="button"
                         onClick={() => {
-                          playConfigLatch();
                           setConfigQuantity(qtyChip);
                         }}
                         className={cn(
@@ -799,7 +791,6 @@ export function HomepageProductCommandCenter() {
                   <button
                     type="button"
                     onClick={() => {
-                      playMechanicalClick();
                       openRfqCartDrawer();
                     }}
                     className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[2px] border border-charcoal bg-charcoal px-3 font-body text-[0.75rem] font-semibold text-ink-on-dark hover:bg-charcoal/90 cursor-pointer"
